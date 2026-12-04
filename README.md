@@ -449,6 +449,14 @@ you live. No DRM circumvention is included or supported. The engines are
 maintained by their own communities; NovelForge ships no catalogue data and
 makes no claim about availability.
 
+## Credits
+
+This project is a modified version of [NovelForge](https://github.com/Zephyrus-chan/NovelForge)
+by Zephyrus-chan, licensed under GPL-3.0-or-later.
+
+Modified by BDF-PRINCE starting 2026-12-04: Scholium-style interface, themes,
+animations and other changes. See the commit history for details.
+
 ## License
 
 NovelForge is free software: you can redistribute it and/or modify it under the
