@@ -53,24 +53,15 @@ function setTheme(theme: ThemeId): void {
   else applyTheme(theme);
 }
 
-/** Scholium's Windows-style accent palette. */
+/** 18 distinct accents from Scholium's Windows-style palette (near-duplicate
+ * shades, greys and browns left out). */
 export const ACCENTS = [
-  ["#FFB900", "Yellow Gold"], ["#FF8C00", "Bright Orange"], ["#F7630C", "Deep Orange"],
-  ["#CA5010", "Rust Red"], ["#DA3B01", "Crimson Red"], ["#EF6950", "Rose"],
-  ["#D13438", "Dark Terracotta"], ["#FF4343", "Coral Pink"], ["#E74856", "Hot Pink"],
-  ["#E81123", "Red"], ["#EA005E", "Deep Crimson"], ["#C30052", "Magenta"],
-  ["#E3008C", "Fuchsia"], ["#BF0077", "Orchid Pink"], ["#C239B3", "Medium Purple"],
-  ["#9A0089", "Plum"], ["#0078D7", "Bright Blue"], ["#0063B1", "Classic Navy Blue"],
-  ["#8E8CD8", "Periwinkle"], ["#6B69D6", "Lavender Blue"], ["#4747C4", "Slate Blue"],
-  ["#8764B8", "Deep Purple"], ["#744DA9", "Amethyst Purple"], ["#B146C2", "Vibrant Violet"],
-  ["#00B7C3", "Teal Blue"], ["#007897", "Steel Blue"], ["#00B294", "Turquoise"],
-  ["#008272", "Dark Cyan"], ["#018574", "Deep Teal"], ["#00CC6A", "Sea Green"],
-  ["#107C41", "Emerald Green"], ["#008A00", "Dark Green"], ["#7A7574", "Charcoal Gray"],
-  ["#5D5A58", "Olive Gray"], ["#68768A", "Blue Gray"], ["#515C6B", "Slate Gray"],
-  ["#498205", "Sage Green"], ["#10893E", "Camouflage Green"], ["#486810", "Olive Green"],
-  ["#244A1B", "Forest Green"], ["#4A5459", "Ash Gray"], ["#404B4F", "Cool Gray"],
-  ["#4C4A48", "Muted Lavender Gray"], ["#434343", "Dark Slate"], ["#282A2E", "Khaki Gray"],
-  ["#3D3C3A", "Muddy Brown"], ["#6F563B", "Bronze"], ["#4E3E2F", "Taupe"],
+  ["#FFB900", "Yellow Gold"], ["#FF8C00", "Bright Orange"], ["#DA3B01", "Crimson Red"],
+  ["#E81123", "Red"], ["#EA005E", "Deep Crimson"], ["#E3008C", "Fuchsia"],
+  ["#C239B3", "Medium Purple"], ["#8764B8", "Deep Purple"], ["#6B69D6", "Lavender Blue"],
+  ["#8E8CD8", "Periwinkle"], ["#0078D7", "Bright Blue"], ["#0063B1", "Classic Navy Blue"],
+  ["#00B7C3", "Teal Blue"], ["#00B294", "Turquoise"], ["#018574", "Deep Teal"],
+  ["#00CC6A", "Sea Green"], ["#107C41", "Emerald Green"], ["#68768A", "Blue Gray"],
 ] as const;
 
 const HEX = /^#[0-9a-f]{6}$/i;
