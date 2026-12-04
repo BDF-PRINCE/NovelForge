@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Page } from "@/types";
 import { usePageRoute } from "@/lib/routing";
 import { readPref, writePref } from "@/lib/prefs";
@@ -9,14 +9,15 @@ import { RightRail } from "@/components/shell/RightRail";
 import { NoticeToast } from "@/components/ui/NoticeToast";
 import { ThemeDropdown } from "@/components/ui/ThemePicker";
 import { HomePage } from "@/pages/HomePage";
-import { WebnovelPage } from "@/pages/WebnovelPage";
-import { MangaPage } from "@/pages/MangaPage";
-import { BooksPage } from "@/pages/BooksPage";
-import { LibraryPage } from "@/pages/LibraryPage";
-import { DownloadsPage } from "@/pages/DownloadsPage";
-import { SettingsPage } from "@/pages/SettingsPage";
-import { GuardrailsPage } from "@/pages/GuardrailsPage";
-import { AboutPage } from "@/pages/AboutPage";
+// Home is the landing page; the rest load on first visit to keep startup lean.
+const WebnovelPage = lazy(() => import("@/pages/WebnovelPage").then((m) => ({ default: m.WebnovelPage })));
+const MangaPage = lazy(() => import("@/pages/MangaPage").then((m) => ({ default: m.MangaPage })));
+const BooksPage = lazy(() => import("@/pages/BooksPage").then((m) => ({ default: m.BooksPage })));
+const LibraryPage = lazy(() => import("@/pages/LibraryPage").then((m) => ({ default: m.LibraryPage })));
+const DownloadsPage = lazy(() => import("@/pages/DownloadsPage").then((m) => ({ default: m.DownloadsPage })));
+const SettingsPage = lazy(() => import("@/pages/SettingsPage").then((m) => ({ default: m.SettingsPage })));
+const GuardrailsPage = lazy(() => import("@/pages/GuardrailsPage").then((m) => ({ default: m.GuardrailsPage })));
+const AboutPage = lazy(() => import("@/pages/AboutPage").then((m) => ({ default: m.AboutPage })));
 
 const RAIL_PAGES: Page[] = ["home", "webnovels", "manga", "books"];
 
@@ -121,7 +122,7 @@ export default function App() {
         <div className="flex min-h-0 min-w-0 flex-1">
           <main ref={mainRef} className="content-area">
             <div key={page} className="page-enter mx-auto min-h-full w-full min-w-0 max-w-[1680px]">
-              {content}
+              <Suspense fallback={null}>{content}</Suspense>
             </div>
           </main>
 
