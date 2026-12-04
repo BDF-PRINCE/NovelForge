@@ -454,7 +454,7 @@ makes no claim about availability.
 This project is a modified version of [NovelForge](https://github.com/Zephyrus-chan/NovelForge)
 by Zephyrus-chan, licensed under GPL-3.0-or-later.
 
-Modified by BDF-PRINCE starting 2026-12-04: Scholium-style interface, themes,
+Modified by BDF-PRINCE starting 2026-12-04: Themes,
 animations and other changes. See the commit history for details.
 
 ## License
