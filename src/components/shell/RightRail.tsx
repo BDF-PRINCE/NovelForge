@@ -35,7 +35,7 @@ export function RightRail({
   onOpenFolder: () => void;
 }) {
   return (
-    <aside className="stagger relative z-10 hidden w-[340px] shrink-0 flex-col gap-[17px] overflow-y-auto py-3 pl-4 pr-4 2xl:w-[380px] 2xl:pl-5 2xl:pr-5 xl:flex">
+    <aside className="rail stagger relative z-10 hidden w-[340px] shrink-0 flex-col gap-[17px] overflow-y-auto py-3 pl-4 pr-4 2xl:w-[380px] 2xl:pl-5 2xl:pr-5 xl:flex">
       <ProgressCard
         percent={percent}
         activeTasks={activeTasks}

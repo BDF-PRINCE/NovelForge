@@ -290,3 +290,26 @@
   --text-ghost: color-mix(in srgb, var(--text-secondary) 48%, var(--bg-primary));
   --border-strong: color-mix(in srgb, var(--text-secondary) 28%, var(--bg-primary));
 }
+
+/* Region surfaces. The frame (header, sidebar, right rail) sits a step
+   deeper than the content area so each part reads as its own region;
+   `--line` is a divider visible on every palette. Dark palettes need a
+   bigger step than the light ones. */
+:root {
+  --chrome: color-mix(in srgb, var(--bg-sidebar) 95%, #000);
+  --line: color-mix(in srgb, var(--text-primary) 12%, transparent);
+}
+
+[data-theme="dark"],
+[data-theme="dracula"],
+[data-theme="catppuccin"],
+[data-theme="nord"],
+[data-theme="gruvbox"],
+[data-theme="everforest"],
+[data-theme="solarized"],
+[data-theme="tokyo-night"],
+[data-theme="rose-pine"],
+[data-theme="one-dark"],
+[data-theme="monokai"] {
+  --chrome: color-mix(in srgb, var(--bg-sidebar) 70%, #000);
+}

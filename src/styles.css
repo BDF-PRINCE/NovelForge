@@ -268,10 +268,10 @@
 
   .panel {
     position: relative;
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: 12px;
     background: var(--card-bg);
-    box-shadow: 0 1px 2px var(--shadow);
+    box-shadow: 0 1px 3px var(--shadow), 0 6px 18px -12px var(--shadow);
     transition: box-shadow 200ms ease;
   }
 
@@ -594,8 +594,8 @@
   align-items: center;
   height: var(--header-height);
   padding-left: 8px;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-primary);
+  border-bottom: 1px solid var(--line);
+  background: var(--chrome);
 }
 
 /* NovelForge's own touch on Scholium's header: an accent hairline. */
@@ -718,7 +718,8 @@
   flex-direction: column;
   width: var(--sidebar-width);
   overflow: hidden;
-  background: var(--bg-sidebar);
+  border-right: 1px solid var(--line);
+  background: var(--chrome);
   transition: width var(--transition-speed) ease;
 }
 
@@ -742,7 +743,7 @@
 
 .nav-bottom {
   margin-top: auto;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--line);
 }
 
 .nav-item {
@@ -1038,7 +1039,7 @@
 }
 
 .panel:hover {
-  border-color: color-mix(in srgb, var(--accent) 18%, var(--border));
+  border-color: color-mix(in srgb, var(--accent) 18%, var(--line));
 }
 
 /* Covers lift out of their cards; list rows highlight. */
@@ -1130,6 +1131,20 @@ article:hover > img {
   100% {
     transform: none;
   }
+}
+
+/* ===== Regions ===== */
+/* The right rail shares the frame surface so the content reads as the stage. */
+.rail {
+  border-left: 1px solid var(--line);
+  background: var(--chrome);
+}
+
+/* Each page title is set off from its content by a divider. */
+.page-header {
+  margin-bottom: 4px;
+  padding-bottom: 14px !important;
+  border-bottom: 1px solid var(--line);
 }
 
 /* ===== Theme picker (Scholium's custom dropdown) ===== */
