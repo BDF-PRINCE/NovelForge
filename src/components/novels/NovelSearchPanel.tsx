@@ -558,12 +558,12 @@ export function NovelSearchPanel({
             value={sourceChoice}
             onChange={(event) => setSourceChoice(event.target.value)}
             aria-label="Choose which source to search"
-            className="select-control h-8 max-w-[280px] appearance-none pl-8 pr-7 text-[11.5px]"
+            className="select-control h-8 max-w-[280px] appearance-none pl-8 pr-7 text-[12.5px]"
           >
-            <option value="novelforge" className="bg-[#121214]">
+            <option value="novelforge" className="bg-ink-800">
               NovelForge sources · NovelFire + NovelPhoenix
             </option>
-            <option value="all" className="bg-[#121214]">
+            <option value="all" className="bg-ink-800">
               All searchable sources ({searchableCatalogue.length})
             </option>
             {Array.from(new Set(searchableCatalogue.map((entry) => entry.language)))
@@ -573,7 +573,7 @@ export function NovelSearchPanel({
                   {searchableCatalogue
                     .filter((entry) => entry.language === language)
                     .map((entry) => (
-                      <option key={entry.url} value={entry.url} className="bg-[#121214]">
+                      <option key={entry.url} value={entry.url} className="bg-ink-800">
                         {entry.host} · {entry.language}
                         {entry.translatedFromKorean ? " · Korean translations" : ""}
                         {entry.mtl ? " · MTL" : ""}
@@ -585,7 +585,7 @@ export function NovelSearchPanel({
             {directCatalogue.length > 0 && (
               <optgroup label="NovelForge direct-URL sources · no title search">
                 {directCatalogue.map((entry) => (
-                  <option key={entry.url} value={entry.url} className="bg-[#121214]">
+                  <option key={entry.url} value={entry.url} className="bg-ink-800">
                     {entry.host} · {entry.language}
                     {entry.translatedFromKorean ? " · Korean translations" : ""}
                     {entry.downloadReady ? " · verified" : ""}
@@ -604,11 +604,11 @@ export function NovelSearchPanel({
             value={resultSource}
             onChange={(event) => setResultSource(event.target.value)}
             aria-label="Filter search results by source"
-            className="select-control h-8 appearance-none pl-8 pr-7 text-[11.5px]"
+            className="select-control h-8 appearance-none pl-8 pr-7 text-[12.5px]"
           >
-            <option value="all" className="bg-[#121214]">All result sources</option>
+            <option value="all" className="bg-ink-800">All result sources</option>
             {resultSources.map((source) => (
-              <option key={source} value={source} className="bg-[#121214]">
+              <option key={source} value={source} className="bg-ink-800">
                 {hostLabel(source)}
               </option>
             ))}
@@ -623,12 +623,12 @@ export function NovelSearchPanel({
             onChange={(event) => setOriginFilter(event.target.value)}
             aria-label="Filter search results by original language"
             title="Original language is a best-effort tag from the NovelForge source registry. Sources differ."
-            className="select-control h-8 appearance-none pl-8 pr-7 text-[11.5px]"
+            className="select-control h-8 appearance-none pl-8 pr-7 text-[12.5px]"
           >
-            <option value="all" className="bg-[#121214]">Any origin</option>
-            <option value="ko" className="bg-[#121214]">Korean-origin · best effort</option>
-            <option value="zh" className="bg-[#121214]">Chinese-origin</option>
-            <option value="ja" className="bg-[#121214]">Japanese-origin</option>
+            <option value="all" className="bg-ink-800">Any origin</option>
+            <option value="ko" className="bg-ink-800">Korean-origin · best effort</option>
+            <option value="zh" className="bg-ink-800">Chinese-origin</option>
+            <option value="ja" className="bg-ink-800">Japanese-origin</option>
           </select>
           <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-2.5 w-2.5 -translate-y-1/2 text-parchment-500" />
         </div>
@@ -639,21 +639,21 @@ export function NovelSearchPanel({
             value={sort}
             onChange={(event) => setSort(event.target.value as "relevance" | "title")}
             aria-label="Sort search results"
-            className="select-control h-8 appearance-none pl-8 pr-7 text-[11.5px]"
+            className="select-control h-8 appearance-none pl-8 pr-7 text-[12.5px]"
           >
-            <option value="relevance" className="bg-[#121214]">Best match</option>
-            <option value="title" className="bg-[#121214]">A–Z</option>
+            <option value="relevance" className="bg-ink-800">Best match</option>
+            <option value="title" className="bg-ink-800">A–Z</option>
           </select>
           <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-2.5 w-2.5 -translate-y-1/2 text-parchment-500" />
         </div>
 
-        <span className="hidden items-center gap-1.5 pl-1 text-[9.5px] uppercase tracking-[0.14em] text-parchment-600 sm:flex">
+        <span className="hidden items-center gap-1.5 pl-1 text-[11px] uppercase tracking-[0.14em] text-parchment-600 sm:flex">
           <Radio className="h-2.5 w-2.5 text-vermilion-400" strokeWidth={2} />
           Live search · {sourceLabel}
           {searchedSources.length > 0 && ` · ${searchedSources.length} answered`}
         </span>
 
-        <div className="ml-auto flex h-8 items-center border border-parchment-100/10 bg-black/20">
+        <div className="ml-auto flex h-8 items-center border rounded-lg border-parchment-100/10 bg-ink-950/70">
           {(["auto", "author"] as const).map((mode) => (
             <button
               key={mode}
@@ -661,7 +661,7 @@ export function NovelSearchPanel({
               onClick={() => setResolveMode(mode)}
               aria-pressed={resolveMode === mode}
               className={cn(
-                "h-full px-2 text-[9.5px] font-semibold uppercase tracking-[0.12em] transition-colors",
+                "h-full px-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors",
                 resolveMode === mode
                   ? "bg-vermilion-500/[0.14] text-vermilion-200"
                   : "text-parchment-500 hover:text-parchment-300",
@@ -682,7 +682,7 @@ export function NovelSearchPanel({
           onClick={() => void resolveSource()}
           disabled={resolving || query.trim().length < 2}
           title="Search the selected sources, verify aliases, then fall back to AniList and Wikipedia"
-          className="flex h-8 items-center gap-1.5 border border-vermilion-500/30 px-2.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-vermilion-300 transition-colors hover:border-vermilion-400/55 hover:bg-vermilion-500/[0.07] hover:text-vermilion-200 disabled:border-parchment-100/8 disabled:text-parchment-600"
+          className="flex h-8 items-center gap-1.5 border rounded-lg border-vermilion-500/30 px-2.5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-vermilion-300 transition-colors hover:border-vermilion-400/55 hover:bg-vermilion-500/[0.07] hover:text-vermilion-200 disabled:border-parchment-100/8 disabled:text-parchment-600"
         >
           {resolving ? (
             <Loader2 className="h-3 w-3 animate-spin" strokeWidth={2} />
@@ -694,7 +694,7 @@ export function NovelSearchPanel({
       </div>
 
       {searchBlocked && (
-        <p className="border border-amber-500/25 bg-amber-500/[0.06] px-3 py-2 text-[11px] leading-relaxed text-amber-200/90">
+        <p className="border rounded-lg border-gold-400/25 bg-gold-400/[0.06] px-3 py-2 text-[12px] leading-relaxed text-gold-300/90">
           {selectedEntry?.host} is listed by lncrawl for direct links only. Pick a
           searchable source above, or paste a page URL into the search field to
           download from it.
@@ -702,7 +702,7 @@ export function NovelSearchPanel({
       )}
 
       {storage?.overQuota && (
-        <p className="border border-vermilion-500/30 bg-vermilion-500/[0.06] px-3 py-2 text-[11px] leading-relaxed text-vermilion-200">
+        <p className="border rounded-lg border-vermilion-500/30 bg-vermilion-500/[0.06] px-3 py-2 text-[12px] leading-relaxed text-vermilion-200">
           Library quota reached ({formatBytes(storage.libraryBytes)} of{" "}
           {formatBytes(storage.quotaBytes)}). New downloads are refused until you
           delete partial output in Library or raise the limit in Settings.
@@ -710,13 +710,13 @@ export function NovelSearchPanel({
       )}
 
       {sourceNotes.length > 0 && (
-        <div className="border border-parchment-100/10 bg-parchment-100/[0.025] px-3 py-2">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-parchment-400">
+        <div className="border rounded-lg border-parchment-100/10 bg-parchment-100/[0.025] px-3 py-2">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-parchment-400">
             Source availability
           </p>
           <ul className="mt-1 space-y-1">
             {sourceNotes.map(([host, note]) => (
-              <li key={host} className="text-[11px] leading-relaxed text-parchment-500">
+              <li key={host} className="text-[12px] leading-relaxed text-parchment-500">
                 <span className="font-medium text-parchment-300">{hostLabel(host)}</span>
                 {" — "}
                 {note}
@@ -727,21 +727,21 @@ export function NovelSearchPanel({
       )}
 
       {searchFailures.length > 0 && (
-        <div className="border border-amber-500/25 bg-amber-500/[0.05] px-3 py-2">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-300">
+        <div className="border rounded-lg border-gold-400/25 bg-gold-400/[0.05] px-3 py-2">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-300">
             {searchFailures.length} source{searchFailures.length === 1 ? "" : "s"} failed
           </p>
           <ul className="mt-1 space-y-1">
             {searchFailures.slice(0, 6).map((failure) => (
-              <li key={`${failure.source}-${failure.reason}`} className="text-[11px] leading-relaxed text-amber-100/80">
-                <span className="font-medium text-amber-200">{failure.label}</span>
+              <li key={`${failure.source}-${failure.reason}`} className="text-[12px] leading-relaxed text-gold-300/80">
+                <span className="font-medium text-gold-300">{failure.label}</span>
                 {" — "}
                 {failure.reason}
               </li>
             ))}
           </ul>
           {searchFailures.length > 6 && (
-            <p className="mt-1 text-[10px] text-amber-200/60">
+            <p className="mt-1 text-[11px] text-gold-300/60">
               and {searchFailures.length - 6} more
             </p>
           )}
@@ -779,24 +779,24 @@ export function NovelSearchPanel({
                   searching && "animate-pulse-soft",
                 )}
               />
-              <span className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-parchment-300">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-parchment-300">
                 {resolveMode === "author" ? "Title matches" : "Live results"}
               </span>
-              <span className="font-mono text-[10px] tabular-nums text-parchment-600">
+              <span className="font-mono text-[11px] tabular-nums text-parchment-600">
                 {visible.length.toString().padStart(2, "0")}
               </span>
             </div>
             <div className="flex shrink-0 items-center gap-2">
               {searchCache.cached && (
                 <span
-                  className="font-mono text-[10px] tabular-nums text-parchment-600"
+                  className="font-mono text-[11px] tabular-nums text-parchment-600"
                   title="These source rows came from a short-lived disk cache."
                 >
                   cached {formatCacheAge(searchCache.age)}
                 </span>
               )}
               {searched && (
-                <span className="max-w-[46vw] truncate text-[10px] uppercase tracking-[0.1em] text-parchment-600">
+                <span className="max-w-[46vw] truncate text-[11px] uppercase tracking-[0.1em] text-parchment-600">
                   for “{searched}”
                 </span>
               )}
@@ -859,7 +859,7 @@ export function NovelSearchPanel({
                   )}
                 >
                   <div className="flex items-start gap-3 px-4 py-3.5">
-                    <span className="hidden w-5 shrink-0 pt-1 font-mono text-[10px] text-parchment-700 sm:block">
+                    <span className="hidden w-5 shrink-0 pt-1 font-mono text-[11px] text-parchment-700 sm:block">
                       {(index + 1).toString().padStart(2, "0")}
                     </span>
                     {meta?.cover ? (
@@ -874,7 +874,7 @@ export function NovelSearchPanel({
                     )}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                        <h3 className="font-display text-[22px] font-medium leading-[1.02] tracking-[0.003em] text-parchment-50">
+                        <h3 className="selectable font-display text-[22px] font-medium leading-[1.02] tracking-[0.003em] text-parchment-50">
                           {title}
                         </h3>
                         {status && <span className="chip">{status}</span>}
@@ -895,13 +895,13 @@ export function NovelSearchPanel({
                           </span>
                         )}
                         {loadingMeta && (
-                          <span className="inline-flex items-center gap-1 text-[9.5px] uppercase tracking-[0.1em] text-parchment-600">
+                          <span className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.1em] text-parchment-600">
                             <Loader2 className="h-2.5 w-2.5 animate-spin" strokeWidth={2} />
                             reading metadata
                           </span>
                         )}
                       </div>
-                      <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] uppercase tracking-[0.09em] text-parchment-500">
+                      <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] uppercase tracking-[0.09em] text-parchment-500">
                         <span className="inline-flex items-center gap-1.5 text-parchment-300">
                           <span className="h-1 w-1 bg-vermilion-400" />
                           {hostLabel(result.source)}
@@ -909,7 +909,7 @@ export function NovelSearchPanel({
                         {author && (
                           <>
                             <span className="text-parchment-700">·</span>
-                            <span>by {author}</span>
+                            <span className="selectable">by {author}</span>
                           </>
                         )}
                         {language && (
@@ -925,7 +925,7 @@ export function NovelSearchPanel({
                           </span>
                         ))}
                       </div>
-                      <p className="mt-1.5 line-clamp-2 max-w-[620px] text-[11.5px] leading-relaxed text-parchment-500">
+                      <p className="mt-1.5 line-clamp-2 max-w-[620px] text-[12.5px] leading-relaxed text-parchment-500">
                         {synopsis ||
                           (metaFailed
                             ? "Metadata source blocked the request — title and URL are still available."
@@ -942,7 +942,7 @@ export function NovelSearchPanel({
                               ? "…"
                               : "—"}
                         </div>
-                        <div className="mt-1 text-[9px] font-medium uppercase tracking-[0.15em] text-parchment-600">
+                        <div className="mt-1 text-[10.5px] font-medium uppercase tracking-[0.15em] text-parchment-600">
                           {chapterCount ? "chapters" : "indexed"}
                         </div>
                       </div>
@@ -954,7 +954,7 @@ export function NovelSearchPanel({
                         }}
                         aria-expanded={active}
                         className={cn(
-                          "flex h-8 items-center gap-2 border px-3 text-[10.5px] font-semibold uppercase tracking-[0.12em] transition-colors",
+                          "flex h-8 items-center gap-2 border rounded-lg px-3 text-[11.5px] font-semibold uppercase tracking-[0.12em] transition-colors",
                           active
                             ? "border-vermilion-500/55 bg-vermilion-500/10 text-vermilion-200"
                             : "border-parchment-100/14 text-parchment-300 hover:border-vermilion-500/45 hover:bg-vermilion-500/[0.06] hover:text-parchment-50",
@@ -971,7 +971,7 @@ export function NovelSearchPanel({
                   </div>
 
                   {active && (
-                    <div className="border-t border-vermilion-500/20 bg-[#0a0a0c] px-4 py-3.5">
+                    <div className="border-t border-vermilion-500/20 bg-ink-900 px-4 py-3.5">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="flex min-w-0 items-start gap-3">
                           {meta?.cover && (
@@ -982,11 +982,11 @@ export function NovelSearchPanel({
                             />
                           )}
                           <div className="min-w-0">
-                            <div className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-vermilion-300/90">
+                            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-vermilion-300/90">
                               Prepare download
                             </div>
                             <div className="mt-1 flex flex-wrap items-center gap-2">
-                              <span className="truncate font-display text-[19px] text-parchment-50">
+                              <span className="selectable truncate font-display text-[19px] text-parchment-50">
                                 {title}
                               </span>
                               <span className="chip chip-vermilion">{hostLabel(result.source)}</span>
@@ -996,7 +996,7 @@ export function NovelSearchPanel({
                               )}
                             </div>
                             {author && (
-                              <div className="mt-1 text-[10.5px] uppercase tracking-[0.08em] text-parchment-500">
+                              <div className="selectable mt-1 text-[11.5px] uppercase tracking-[0.08em] text-parchment-500">
                                 by {author}
                                 {chapterCount
                                   ? ` · ${chapterCount.toLocaleString()} chapters`
@@ -1004,7 +1004,7 @@ export function NovelSearchPanel({
                               </div>
                             )}
                             {synopsis && (
-                              <p className="mt-1.5 line-clamp-3 max-w-[620px] text-[11.5px] leading-relaxed text-parchment-400">
+                              <p className="mt-1.5 line-clamp-3 max-w-[620px] text-[12.5px] leading-relaxed text-parchment-400">
                                 {synopsis}
                               </p>
                             )}
@@ -1013,18 +1013,18 @@ export function NovelSearchPanel({
                                 {tags.map((tag) => (
                                   <span
                                     key={tag}
-                                    className="border border-parchment-100/10 px-1.5 py-0.5 text-[9px] uppercase tracking-[0.1em] text-parchment-500"
+                                    className="border rounded-lg border-parchment-100/10 px-1.5 py-0.5 text-[10.5px] uppercase tracking-[0.1em] text-parchment-500"
                                   >
                                     {tag}
                                   </span>
                                 ))}
                               </div>
                             )}
-                            <div className="mt-1 max-w-[560px] truncate font-mono text-[10px] text-parchment-600">
+                            <div className="selectable mt-1 max-w-[560px] truncate font-mono text-[11px] text-parchment-600">
                               {result.url}
                             </div>
                             {entry?.availabilityNote && (
-                              <p className="mt-1.5 max-w-[560px] border-l border-amber-500/40 pl-2 text-[10.5px] leading-relaxed text-amber-200/80">
+                              <p className="mt-1.5 max-w-[560px] border-l border-gold-400/40 pl-2 text-[11.5px] leading-relaxed text-gold-300/80">
                                 {entry.availabilityNote}
                               </p>
                             )}
@@ -1069,7 +1069,7 @@ export function NovelSearchPanel({
                         onThrottleChange={setThrottle}
                         throttleMode="rate-limit"
                       />
-                      <p className="mt-2 text-[10px] leading-relaxed text-parchment-600">
+                      <p className="mt-2 text-[11px] leading-relaxed text-parchment-600">
                         The selection is de-duplicated, sorted and compressed before crawling.
                         Output is a structured folder with a cover, metadata.json, separate
                         chapter files and a bundled EPUB.
@@ -1136,20 +1136,20 @@ function LargeDownloadPrompt({
   const overQuota = quotaBytes > 0 && projected >= quotaBytes;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[4px] animate-fade-in p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="large-download-title"
     >
-      <div className="w-full max-w-[500px] border border-parchment-100/14 bg-[#0c0c0e] p-5 shadow-2xl">
+      <div className="w-full max-w-[500px] border rounded-lg border-parchment-100/14 bg-ink-900 p-5 shadow-2xl">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <div className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-gold-300">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-300">
               Large all-chapters download
             </div>
             <h2
               id="large-download-title"
-              className="mt-1 truncate font-display text-[21px] leading-tight text-parchment-50"
+              className="selectable mt-1 truncate font-display text-[21px] leading-tight text-parchment-50"
             >
               {title}
             </h2>
@@ -1174,27 +1174,27 @@ function LargeDownloadPrompt({
         </p>
 
         <div className="mt-3 grid grid-cols-2 gap-2">
-          <div className="border border-parchment-100/10 bg-black/25 px-3 py-2">
-            <div className="text-[9.5px] uppercase tracking-[0.12em] text-parchment-600">
+          <div className="border rounded-lg border-parchment-100/10 bg-ink-950/70 px-3 py-2">
+            <div className="text-[11px] uppercase tracking-[0.12em] text-parchment-600">
               Estimated size
             </div>
             <div className="mt-1 font-mono text-[15px] tabular-nums text-parchment-200">
               ≈ {formatBytes(estimate.bytes)}
             </div>
-            <div className="mt-0.5 text-[10px] text-parchment-600">
+            <div className="mt-0.5 text-[11px] text-parchment-600">
               {estimate.basis === "library"
                 ? `from your library · ${formatBytes(estimate.bytesPerChapter)}/chapter`
                 : `rough estimate · ${formatBytes(estimate.bytesPerChapter)}/chapter`}
             </div>
           </div>
-          <div className="border border-parchment-100/10 bg-black/25 px-3 py-2">
-            <div className="text-[9.5px] uppercase tracking-[0.12em] text-parchment-600">
+          <div className="border rounded-lg border-parchment-100/10 bg-ink-950/70 px-3 py-2">
+            <div className="text-[11px] uppercase tracking-[0.12em] text-parchment-600">
               Library after
             </div>
             <div className="mt-1 font-mono text-[15px] tabular-nums text-parchment-200">
               ≈ {formatBytes(projected)}
             </div>
-            <div className="mt-0.5 text-[10px] text-parchment-600">
+            <div className="mt-0.5 text-[11px] text-parchment-600">
               {quotaBytes > 0
                 ? `quota ${formatBytes(quotaBytes)}`
                 : "no quota configured"}
@@ -1202,14 +1202,14 @@ function LargeDownloadPrompt({
           </div>
         </div>
 
-        <p className="mt-2 text-[10.5px] leading-relaxed text-parchment-600">
+        <p className="mt-2 text-[11.5px] leading-relaxed text-parchment-600">
           Size is an estimate; image-heavy chapters and the bundled EPUB change
           the final result. The exact number appears on the novel card after the
           import.
         </p>
 
         {overQuota && (
-          <p className="mt-2 border border-vermilion-500/30 bg-vermilion-500/[0.06] px-2.5 py-2 text-[11px] leading-relaxed text-vermilion-200">
+          <p className="mt-2 border rounded-lg border-vermilion-500/30 bg-vermilion-500/[0.06] px-2.5 py-2 text-[12px] leading-relaxed text-vermilion-200">
             This run is estimated to push the library past its quota. The start
             check uses the bytes already on disk, so it may still begin, but the
             library will report over quota afterwards.
@@ -1249,20 +1249,20 @@ function DuplicatePrompt({
 }) {
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[4px] animate-fade-in p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="duplicate-title"
     >
-      <div className="w-full max-w-[500px] border border-parchment-100/14 bg-[#0c0c0e] p-5 shadow-2xl">
+      <div className="w-full max-w-[500px] border rounded-lg border-parchment-100/14 bg-ink-900 p-5 shadow-2xl">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <div className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-vermilion-300">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-vermilion-300">
               Already in your library
             </div>
             <h2
               id="duplicate-title"
-              className="mt-1 truncate font-display text-[21px] text-parchment-50"
+              className="selectable mt-1 truncate font-display text-[21px] text-parchment-50"
             >
               {existing.title}
             </h2>
@@ -1285,16 +1285,16 @@ function DuplicatePrompt({
           <span className="text-parchment-200">Keep both</span> creates an explicit copy.
         </p>
 
-        <div className="mt-3 border border-parchment-100/10 bg-black/25 px-3 py-2">
-          <div className="truncate font-mono text-[10px] text-parchment-500" title={existing.folder}>
+        <div className="mt-3 border rounded-lg border-parchment-100/10 bg-ink-950/70 px-3 py-2">
+          <div className="truncate font-mono text-[11px] text-parchment-500" title={existing.folder}>
             {existing.folder}
           </div>
-          <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.1em]">
+          <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.1em]">
             <span className="font-mono tabular-nums text-parchment-400">
               {existing.downloadedChapters.toLocaleString()} /{" "}
               {existing.chapterCount.toLocaleString()} chapters
             </span>
-            <span className={existing.complete ? "text-emerald-300" : "text-gold-300"}>
+            <span className={existing.complete ? "text-jade-300" : "text-gold-300"}>
               {existing.complete ? "complete" : "partial"}
             </span>
             {existing.matches > 1 && (
@@ -1342,23 +1342,23 @@ function ChapterIndexPanel({
   onRefresh: () => void;
 }) {
   return (
-    <div className="mt-3 border border-parchment-100/8">
+    <div className="mt-3 border rounded-lg border-parchment-100/8">
       <div className="flex items-center justify-between gap-3 border-b border-parchment-100/8 px-3 py-2">
         <div className="flex items-center gap-2">
           <BookOpen className="h-3 w-3 text-vermilion-300" strokeWidth={1.8} />
-          <span className="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-parchment-300">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-parchment-300">
             Chapter index
           </span>
         </div>
         {loading ? (
-          <span className="flex items-center gap-1.5 font-mono text-[10px] tabular-nums text-parchment-500">
+          <span className="flex items-center gap-1.5 font-mono text-[11px] tabular-nums text-parchment-500">
             <Loader2 className="h-2.5 w-2.5 animate-spin" strokeWidth={2} />
             {progress
               ? `TOC page ${progress.page} / ${progress.pages}`
               : "Reading every TOC page…"}
           </span>
         ) : index ? (
-          <span className="flex items-center gap-2 font-mono text-[10px] tabular-nums text-parchment-500">
+          <span className="flex items-center gap-2 font-mono text-[11px] tabular-nums text-parchment-500">
             <span className="flex items-center gap-1.5">
               {index.total.toLocaleString()} chapters · {index.source}
               {index.cached && (
@@ -1376,18 +1376,18 @@ function ChapterIndexPanel({
               type="button"
               onClick={onRefresh}
               title="Fetch the chapter index from the source instead of using the cache"
-              className="font-sans text-[10px] uppercase tracking-[0.1em] text-parchment-500 transition-colors hover:text-parchment-200"
+              className="font-sans text-[11px] uppercase tracking-[0.1em] text-parchment-500 transition-colors hover:text-parchment-200"
             >
               Refresh
             </button>
           </span>
         ) : (
-          <span className="text-[10px] text-parchment-600">—</span>
+          <span className="text-[11px] text-parchment-600">—</span>
         )}
       </div>
 
       {index?.titleSource && (
-        <div className="border-b border-parchment-100/[0.045] px-3 py-1.5 text-[10px] text-parchment-600">
+        <div className="border-b border-parchment-100/[0.045] px-3 py-1.5 text-[11px] text-parchment-600">
           Chapter names borrowed from{" "}
           <span className="font-mono text-parchment-400">
             {index.titleSource}
@@ -1399,7 +1399,7 @@ function ChapterIndexPanel({
 
       {index && !index.complete && (
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold-400/15 bg-gold-400/[0.06] px-3 py-2.5">
-          <span className="text-[11px] text-gold-200">
+          <span className="text-[12px] text-gold-200">
             {index.detail
               ? `Chapter index rejected: ${index.detail} The download will fail until the source list can be proven complete.`
               : "This chapter list is incomplete. The download will fail until every TOC page can be read."}
@@ -1411,14 +1411,14 @@ function ChapterIndexPanel({
       )}
 
       {index?.transport && (
-        <div className="border-b border-parchment-100/[0.045] px-3 py-1.5 font-mono text-[10px] text-parchment-600">
+        <div className="border-b border-parchment-100/[0.045] px-3 py-1.5 font-mono text-[11px] text-parchment-600">
           transport · {index.transport}
         </div>
       )}
 
       {error && (
         <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5">
-          <span className="text-[11px] text-parchment-500">
+          <span className="text-[12px] text-parchment-500">
             Chapter index unavailable: {error}
           </span>
           <button type="button" onClick={onRetry} className="btn-secondary h-7">
@@ -1446,11 +1446,11 @@ function ChapterIndexPanel({
               key={`${chapter.number}-${chapter.url}`}
               className="flex items-baseline gap-3 border-b border-parchment-100/[0.045] px-3 py-1.5 last:border-0"
             >
-              <span className="w-10 shrink-0 text-right font-mono text-[10px] tabular-nums text-parchment-600">
+              <span className="w-10 shrink-0 text-right font-mono text-[11px] tabular-nums text-parchment-600">
                 {chapter.number}
               </span>
               <span
-                className="truncate text-[11.5px] text-parchment-300"
+                className="truncate text-[12.5px] text-parchment-300"
                 title={chapter.title}
               >
                 {chapter.title}
@@ -1520,19 +1520,19 @@ function ResolvedPanel({
   const tone = confidenceTone(match);
   const review = needsConfirmation(match);
   return (
-    <section className="border border-vermilion-500/30 bg-[#0d0b0b]">
+    <section className="border rounded-lg border-vermilion-500/30 bg-ink-900">
       <div className="flex items-start justify-between gap-3 border-b border-vermilion-500/15 px-4 py-2.5">
         <div className="flex items-center gap-2">
           <Sparkles className="h-3 w-3 text-vermilion-300" strokeWidth={1.9} />
-          <span className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-vermilion-200">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-vermilion-200">
             {review ? "Review resolved match" : "Resolved best match"}
           </span>
           <span
             className={cn(
-              "border px-1.5 py-0.5 font-mono text-[9.5px] tracking-[0.08em]",
+              "border rounded-lg px-1.5 py-0.5 font-mono text-[11px] tracking-[0.08em]",
               tone === "review"
-                ? "border-amber-500/40 text-amber-300"
-                : "border-emerald-500/35 text-emerald-300",
+                ? "border-gold-400/40 text-gold-300"
+                : "border-jade-400/35 text-jade-300",
             )}
             title={`Match confidence ${percent}% · ${matchTypeLabel(match.matchedBy)}`}
           >
@@ -1561,19 +1561,19 @@ function ResolvedPanel({
               <TitlePlate title={match.title} source={match.source} />
             )}
             <div className="min-w-0">
-              <h3 className="font-display text-[23px] font-medium leading-none text-parchment-50">
+              <h3 className="selectable font-display text-[23px] font-medium leading-none text-parchment-50">
                 {meta?.title?.trim() || match.title}
               </h3>
-              <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.1em] text-parchment-500">
+              <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.1em] text-parchment-500">
                 <span>{match.detail}</span>
-                {author && <span>· by {author}</span>}
+                {author && <span className="selectable">· by {author}</span>}
                 {meta?.chapterCount && (
                   <span>· {meta.chapterCount.toLocaleString()} chapters</span>
                 )}
                 {meta?.status && <span className="chip">{meta.status}</span>}
               </div>
               {meta?.synopsis && (
-                <p className="mt-1.5 line-clamp-3 max-w-[620px] text-[11.5px] leading-relaxed text-parchment-400">
+                <p className="mt-1.5 line-clamp-3 max-w-[620px] text-[12.5px] leading-relaxed text-parchment-400">
                   {meta.synopsis}
                 </p>
               )}
@@ -1582,14 +1582,14 @@ function ResolvedPanel({
                   {meta.tags.slice(0, 8).map((tag) => (
                     <span
                       key={tag}
-                      className="border border-parchment-100/10 px-1.5 py-0.5 text-[9px] uppercase tracking-[0.1em] text-parchment-500"
+                      className="border rounded-lg border-parchment-100/10 px-1.5 py-0.5 text-[10.5px] uppercase tracking-[0.1em] text-parchment-500"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
               )}
-              <div className="mt-1 max-w-[560px] truncate font-mono text-[10px] text-parchment-600">
+              <div className="mt-1 max-w-[560px] truncate font-mono text-[11px] text-parchment-600">
                 {match.source}
               </div>
             </div>
@@ -1609,7 +1609,7 @@ function ResolvedPanel({
           </button>
         </div>
         {match.searched.length > 0 && (
-          <p className="mt-2 text-[10px] leading-relaxed text-parchment-600">
+          <p className="mt-2 text-[11px] leading-relaxed text-parchment-600">
             Searched {match.searched.length} source
             {match.searched.length === 1 ? "" : "s"}: {match.searched.join(" · ")}
             {match.cached && (
@@ -1623,11 +1623,11 @@ function ResolvedPanel({
           </p>
         )}
         {review && (
-          <div className="mt-2.5 border border-amber-500/30 bg-amber-500/[0.06] px-3 py-2">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-300">
+          <div className="mt-2.5 border rounded-lg border-gold-400/30 bg-gold-400/[0.06] px-3 py-2">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-300">
               Confirm before downloading
             </p>
-            <p className="mt-1 text-[11px] leading-relaxed text-amber-100/80">
+            <p className="mt-1 text-[12px] leading-relaxed text-gold-300/80">
               The resolver is only {percent}% sure this is “{match.input}”. An
               automatic title download will refuse it. Check the source, pick a
               different match below, or paste the page URL.
@@ -1636,7 +1636,7 @@ function ResolvedPanel({
         )}
         {match.alternatives.length > 0 && (
           <div className="mt-2.5">
-            <p className="text-[9.5px] font-semibold uppercase tracking-[0.14em] text-parchment-500">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-parchment-500">
               Other source matches
             </p>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -1646,10 +1646,10 @@ function ResolvedPanel({
                   type="button"
                   onClick={() => onChooseAlternative(alternative)}
                   title={alternative.url}
-                  className="border border-parchment-100/12 px-2 py-1 text-left text-[11px] text-parchment-300 transition-colors hover:border-vermilion-500/45 hover:bg-vermilion-500/[0.06] hover:text-parchment-50"
+                  className="border rounded-lg border-parchment-100/12 px-2 py-1 text-left text-[12px] text-parchment-300 transition-colors hover:border-vermilion-500/45 hover:bg-vermilion-500/[0.06] hover:text-parchment-50"
                 >
                   <span className="block max-w-[220px] truncate">{alternative.title}</span>
-                  <span className="block font-mono text-[9px] uppercase tracking-[0.08em] text-parchment-600">
+                  <span className="block font-mono text-[10.5px] uppercase tracking-[0.08em] text-parchment-600">
                     {alternative.source}
                   </span>
                 </button>
@@ -1700,7 +1700,7 @@ function SearchIntro({
               ["03", "Choose every chapter, a range, or an exact list."],
             ].map(([index, text]) => (
               <li key={index} className="flex items-start gap-2.5">
-                <span className="font-mono text-[10px] text-vermilion-400/80">{index}</span>
+                <span className="font-mono text-[11px] text-vermilion-400/80">{index}</span>
                 <span className="text-[12px] leading-relaxed text-parchment-300">{text}</span>
               </li>
             ))}
@@ -1714,13 +1714,13 @@ function SearchIntro({
                 key={example}
                 type="button"
                 onClick={() => onExample(example)}
-                className="border border-parchment-100/12 px-2.5 py-1.5 text-[11px] text-parchment-300 transition-colors hover:border-vermilion-500/45 hover:bg-vermilion-500/[0.06] hover:text-parchment-50"
+                className="border rounded-lg border-parchment-100/12 px-2.5 py-1.5 text-[12px] text-parchment-300 transition-colors hover:border-vermilion-500/45 hover:bg-vermilion-500/[0.06] hover:text-parchment-50"
               >
                 {example}
               </button>
             ))}
           </div>
-          <p className="mt-3 text-[11px] leading-relaxed text-parchment-600">
+          <p className="mt-3 text-[12px] leading-relaxed text-parchment-600">
             “Master of Gu” is an alias the source advertises, so the resolver can
             turn it into a full source link without pasting a URL. Prefix a query
             with “author:” (or switch to Author) to search by writer instead.
@@ -1728,7 +1728,7 @@ function SearchIntro({
           <button
             type="button"
             onClick={onResolve}
-            className="mt-3 flex h-8 w-full items-center justify-center gap-1.5 border border-vermilion-500/30 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-vermilion-300 transition-colors hover:bg-vermilion-500/[0.07] hover:text-vermilion-200"
+            className="mt-3 flex h-8 w-full items-center justify-center gap-1.5 border rounded-lg border-vermilion-500/30 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-vermilion-300 transition-colors hover:bg-vermilion-500/[0.07] hover:text-vermilion-200"
           >
             <Sparkles className="h-3 w-3" strokeWidth={1.9} />
             Resolve current query
@@ -1753,7 +1753,7 @@ function SearchSkeleton() {
             <div className="h-2 w-1/2 animate-pulse-soft bg-parchment-100/[0.035]" />
             <div className="h-1.5 w-2/3 animate-pulse-soft bg-parchment-100/[0.025]" />
           </div>
-          <div className="h-8 w-20 animate-pulse-soft border border-parchment-100/8" />
+          <div className="h-8 w-20 animate-pulse-soft border rounded-lg border-parchment-100/8" />
         </div>
       ))}
     </section>

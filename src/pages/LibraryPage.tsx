@@ -207,7 +207,6 @@ export function LibraryPage({ manager }: { manager: DownloadManager }) {
   return (
     <div className="space-y-4 pb-2 pt-0">
       <PageHeader
-        eyebrow="Local archive"
         title="Library"
         description="Every novel NovelForge has produced, with its real metadata, complete chapter index and verified container. Audit any output again at any time."
         actions={
@@ -263,7 +262,7 @@ export function LibraryPage({ manager }: { manager: DownloadManager }) {
               <div className="text-[13.5px] font-semibold text-parchment-200">
                 Disk usage
               </div>
-              <div className="mt-0.5 text-[11.5px] text-parchment-600">
+              <div className="mt-0.5 text-[12.5px] text-parchment-600">
                 Measured from the folder tree, not an estimate.
               </div>
             </div>
@@ -328,7 +327,7 @@ export function LibraryPage({ manager }: { manager: DownloadManager }) {
         </div>
 
         {storage.overQuota && (
-          <p className="mt-3 flex items-start gap-1.5 border border-vermilion-500/30 bg-vermilion-500/[0.06] px-2.5 py-2 text-[11px] leading-relaxed text-vermilion-200">
+          <p className="mt-3 flex items-start gap-1.5 border rounded-lg border-vermilion-500/30 bg-vermilion-500/[0.06] px-2.5 py-2 text-[12px] leading-relaxed text-vermilion-200">
             <AlertTriangle className="mt-px h-3 w-3 shrink-0" strokeWidth={2} />
             Library quota reached. New downloads are refused until you delete
             partial output, remove a novel, or raise the limit in Settings.
@@ -346,7 +345,7 @@ export function LibraryPage({ manager }: { manager: DownloadManager }) {
                 Downloaded novels
               </h2>
             </div>
-            <div className="flex items-center gap-3 text-[11px] text-parchment-500">
+            <div className="flex items-center gap-3 text-[12px] text-parchment-500">
               {completeNovels < novels.length && (
                 <span className="flex items-center gap-1.5 text-gold-300">
                   <AlertTriangle className="h-3 w-3" strokeWidth={1.8} />
@@ -360,7 +359,7 @@ export function LibraryPage({ manager }: { manager: DownloadManager }) {
             </div>
           </div>
 
-          <div className="grid gap-3 lg:grid-cols-2">
+          <div className="stagger grid gap-3 lg:grid-cols-2">
             {novels.map((novel) => (
               <NovelCard
                 key={novel.folder}
@@ -419,7 +418,7 @@ export function LibraryPage({ manager }: { manager: DownloadManager }) {
                 Unstructured archives
               </h2>
             </div>
-            <span className="flex items-center gap-1.5 text-[11px] text-parchment-500">
+            <span className="flex items-center gap-1.5 text-[12px] text-parchment-500">
               <Archive className="h-3 w-3 text-gold-400/80" strokeWidth={1.8} />
               {pluralize(adoptableArchives, "file")} ready to adopt
             </span>
@@ -433,7 +432,7 @@ export function LibraryPage({ manager }: { manager: DownloadManager }) {
               >
                 <span
                   className={cn(
-                    "flex h-8 w-7 shrink-0 items-center justify-center border font-mono text-[9px] font-semibold uppercase tracking-[0.06em]",
+                    "flex h-8 w-7 shrink-0 items-center justify-center border rounded-lg font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em]",
                     KIND_STYLE[archive.kind] ??
                       "border-parchment-100/12 bg-parchment-100/[0.03] text-parchment-400",
                   )}
@@ -441,16 +440,16 @@ export function LibraryPage({ manager }: { manager: DownloadManager }) {
                   {archive.kind}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-[13px] font-medium text-parchment-200">
+                  <div className="selectable truncate text-[13px] font-medium text-parchment-200">
                     {archive.name}
                   </div>
-                  <div className="mt-0.5 truncate text-[10.5px] text-parchment-600">
+                  <div className="selectable mt-0.5 truncate text-[11.5px] text-parchment-600">
                     {archive.folder} · {formatBytes(archive.size)} ·{" "}
                     {formatDate(archive.modified)}
                   </div>
                   <div
                     className={cn(
-                      "mt-1 text-[10.5px] leading-relaxed",
+                      "mt-1 text-[11.5px] leading-relaxed",
                       archive.adoptable ? "text-jade-300/90" : "text-parchment-500",
                     )}
                   >
@@ -473,7 +472,7 @@ export function LibraryPage({ manager }: { manager: DownloadManager }) {
                     Adopt
                   </button>
                 ) : (
-                  <span className="border border-parchment-100/10 bg-parchment-100/[0.03] px-2 py-1 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-parchment-500">
+                  <span className="border rounded-lg border-parchment-100/10 bg-parchment-100/[0.03] px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-parchment-500">
                     Archive only
                   </span>
                 )}
@@ -496,14 +495,14 @@ export function LibraryPage({ manager }: { manager: DownloadManager }) {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-parchment-100/8 px-4 py-2.5">
           <div className="flex items-center gap-3">
             <span className="section-label">Archive files</span>
-            <div className="flex items-center border border-parchment-100/9">
+            <div className="flex items-center border rounded-lg border-parchment-100/9">
               {FILTERS.map((value) => (
                 <button
                   key={value}
                   type="button"
                   onClick={() => setFilter(value)}
                   className={cn(
-                    "h-7 border-r border-parchment-100/8 px-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors last:border-r-0",
+                    "h-7 border-r border-parchment-100/8 px-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors last:border-r-0",
                     filter === value
                       ? "bg-vermilion-500/12 text-vermilion-200"
                       : "text-parchment-500 hover:bg-parchment-100/[0.03] hover:text-parchment-200",
@@ -527,7 +526,7 @@ export function LibraryPage({ manager }: { manager: DownloadManager }) {
                 className="text-[12.5px]"
               />
             </div>
-            <span className="font-mono text-[11px] tabular-nums text-parchment-600">
+            <span className="font-mono text-[12px] tabular-nums text-parchment-600">
               {pluralize(filtered.length, "file")}
             </span>
           </div>
@@ -548,11 +547,11 @@ export function LibraryPage({ manager }: { manager: DownloadManager }) {
           </div>
         ) : (
           <div className="max-h-[540px] overflow-auto">
-            <div className="sticky top-0 z-10 grid min-w-[560px] grid-cols-[minmax(0,1fr)_58px_84px_100px_64px] items-center gap-3 border-b border-parchment-100/8 bg-[#0d0d0f] px-4 py-2">
+            <div className="sticky top-0 z-10 grid min-w-[560px] grid-cols-[minmax(0,1fr)_58px_84px_100px_64px] items-center gap-3 border-b border-parchment-100/8 bg-ink-850 px-4 py-2">
               {["File", "Type", "Size", "Added", ""].map((label, index) => (
                 <span
                   key={`${label}-${index}`}
-                  className="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-parchment-600 last:text-right"
+                  className="text-[11px] font-semibold uppercase tracking-[0.16em] text-parchment-600 last:text-right"
                 >
                   {label}
                 </span>
@@ -567,7 +566,7 @@ export function LibraryPage({ manager }: { manager: DownloadManager }) {
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span
                     className={cn(
-                      "flex h-8 w-7 shrink-0 items-center justify-center border font-mono text-[9px] font-semibold uppercase tracking-[0.06em]",
+                      "flex h-8 w-7 shrink-0 items-center justify-center border rounded-lg font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em]",
                       KIND_STYLE[entry.kind] ??
                         "border-parchment-100/12 bg-parchment-100/[0.03] text-parchment-400",
                     )}
@@ -576,23 +575,23 @@ export function LibraryPage({ manager }: { manager: DownloadManager }) {
                   </span>
                   <div className="min-w-0">
                     <div
-                      className="truncate text-[13px] font-medium text-parchment-200"
+                      className="selectable truncate text-[13px] font-medium text-parchment-200"
                       title={entry.path}
                     >
                       {entry.name}
                     </div>
-                    <div className="mt-0.5 truncate text-[10.5px] normal-case text-parchment-600">
+                    <div className="selectable mt-0.5 truncate text-[11.5px] normal-case text-parchment-600">
                       {entry.folder}
                     </div>
                   </div>
                 </div>
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-parchment-500">
+                <span className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-parchment-500">
                   {entry.kind}
                 </span>
-                <span className="font-mono text-[11.5px] tabular-nums text-parchment-400">
+                <span className="font-mono text-[12.5px] tabular-nums text-parchment-400">
                   {formatBytes(entry.size)}
                 </span>
-                <span className="text-[11px] text-parchment-500">
+                <span className="text-[12px] text-parchment-500">
                   {formatDate(entry.modified)}
                 </span>
                 <div className="flex items-center justify-end gap-0.5">
@@ -626,7 +625,7 @@ export function LibraryPage({ manager }: { manager: DownloadManager }) {
         )}
       </section>
 
-      <div className="flex items-center gap-2 px-1 text-[11px] text-parchment-600">
+      <div className="flex items-center gap-2 px-1 text-[12px] text-parchment-600">
         <CheckCircle2 className="h-3 w-3 text-jade-400/80" strokeWidth={1.8} />
         Completed novels are re-verified on demand; incomplete folders stay
         visible here for inspection and are never shown on the Home shelf.
@@ -747,17 +746,17 @@ function NovelCard({
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">
-            <h3 className="truncate font-display text-[19px] leading-tight text-parchment-100">
+            <h3 className="selectable truncate font-display text-[19px] leading-tight text-parchment-100">
               {novel.title}
             </h3>
-            <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[11px] text-parchment-500">
-              {novel.author && <span className="truncate">{novel.author}</span>}
+            <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[12px] text-parchment-500">
+              {novel.author && <span className="selectable truncate">{novel.author}</span>}
               {novel.author && <span className="text-parchment-700">·</span>}
               <span className="truncate">{source}</span>
             </div>
             {novel.crawl && (
               <div
-                className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10.5px] text-parchment-600"
+                className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11.5px] text-parchment-600"
                 title={`Measured on ${formatDate(novel.crawl.measuredAt)} from ${novel.crawl.chapters.toLocaleString()} chapter(s) in ${Math.round(novel.crawl.seconds).toLocaleString()} s`}
               >
                 <Gauge className="h-2.5 w-2.5 shrink-0 text-jade-400/70" strokeWidth={1.9} />
@@ -774,7 +773,7 @@ function NovelCard({
           <div className="flex shrink-0 flex-col items-end gap-1">
             <span
               className={cn(
-                "flex items-center gap-1 border px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.12em]",
+                "flex items-center gap-1 border rounded-lg px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em]",
                 novel.complete
                   ? "border-jade-400/25 bg-jade-400/10 text-jade-300"
                   : "border-gold-400/25 bg-gold-400/10 text-gold-300",
@@ -789,7 +788,7 @@ function NovelCard({
             </span>
             {migrated && (
               <span
-                className="flex items-center gap-1 border border-gold-400/25 bg-gold-400/10 px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-gold-300"
+                className="flex items-center gap-1 border rounded-lg border-gold-400/25 bg-gold-400/10 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-gold-300"
                 title="Adopted from a loose EPUB; the original file was not changed"
               >
                 <Archive className="h-2.5 w-2.5" strokeWidth={2} />
@@ -800,7 +799,7 @@ function NovelCard({
         </div>
 
         {novel.tags.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-x-2.5 gap-y-1 text-[11px] text-parchment-500">
+          <div className="mt-2 flex flex-wrap gap-x-2.5 gap-y-1 text-[12px] text-parchment-500">
             {novel.tags.slice(0, 4).map((tag) => (
               <span key={tag}>{tag}</span>
             ))}
@@ -813,13 +812,13 @@ function NovelCard({
         </p>
 
         {migrated && (
-          <p className="mt-1.5 text-[10.5px] leading-relaxed text-gold-300/70">
+          <p className="mt-1.5 text-[11.5px] leading-relaxed text-gold-300/70">
             Adopted from a loose EPUB; the original file was left untouched.
           </p>
         )}
 
         <div className="mt-auto pt-2.5">
-          <div className="flex items-center justify-between gap-3 text-[10.5px] text-parchment-500">
+          <div className="flex items-center justify-between gap-3 text-[11.5px] text-parchment-500">
             <span className="flex items-center gap-1.5">
               <BookOpen className="h-3 w-3" strokeWidth={1.8} />
               {novel.downloadedChapters.toLocaleString()} /{" "}
@@ -840,7 +839,7 @@ function NovelCard({
           </div>
 
           {!novel.complete && novel.retryable && (
-            <p className="mt-2 flex items-start gap-1.5 text-[10.5px] leading-relaxed text-gold-300/90">
+            <p className="mt-2 flex items-start gap-1.5 text-[11.5px] leading-relaxed text-gold-300/90">
               <AlertTriangle className="mt-px h-2.5 w-2.5 shrink-0" strokeWidth={2} />
               Partial output is kept for inspection. Retry fetches only the
               chapters whose files are missing.
@@ -990,7 +989,7 @@ function NovelCard({
               disabled={busy}
               aria-label={`Delete ${novel.title}`}
               title="Delete this download"
-              className="icon-button h-7 w-7 hover:text-vermilion-300"
+              className="icon-button h-7 w-7 hover:text-danger-300"
             >
               <Trash2 className="h-3 w-3" strokeWidth={1.8} />
             </button>
@@ -1017,18 +1016,18 @@ function ConfirmAction({
   const deleting = kind === "delete";
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[4px] animate-fade-in p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="library-confirm-title"
     >
-      <div className="w-full max-w-[480px] border border-parchment-100/14 bg-[#0c0c0e] p-5 shadow-2xl">
+      <div className="w-full max-w-[480px] border rounded-lg border-parchment-100/14 bg-ink-900 p-5 shadow-2xl">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <div
               className={cn(
-                "text-[9.5px] font-semibold uppercase tracking-[0.18em]",
-                deleting ? "text-vermilion-300" : "text-gold-300",
+                "text-[11px] font-semibold uppercase tracking-[0.18em]",
+                deleting ? "text-danger-300" : "text-gold-300",
               )}
             >
               {deleting ? "Destructive action" : "Re-download everything"}
@@ -1071,14 +1070,14 @@ function ConfirmAction({
           )}
         </p>
 
-        <div className="mt-3 border border-parchment-100/10 bg-black/25 px-3 py-2">
+        <div className="mt-3 border rounded-lg border-parchment-100/10 bg-ink-950/70 px-3 py-2">
           <div
-            className="truncate font-mono text-[10px] text-parchment-500"
+            className="selectable truncate font-mono text-[11px] text-parchment-500"
             title={novel.folder}
           >
             {novel.folder}
           </div>
-          <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.1em]">
+          <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.1em]">
             <span className="font-mono tabular-nums text-parchment-400">
               {novel.downloadedChapters.toLocaleString()} /{" "}
               {novel.chapterCount.toLocaleString()} chapters
@@ -1102,7 +1101,7 @@ function ConfirmAction({
             type="button"
             onClick={onConfirm}
             disabled={busy}
-            className="btn-primary"
+            className={cn("btn-primary", deleting && "btn-danger")}
           >
             {busy ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={2} />
@@ -1132,25 +1131,25 @@ function IndexDialog({
 }) {
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[4px] animate-fade-in p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="library-index-title"
     >
-      <div className="flex max-h-[85vh] w-full max-w-[680px] flex-col border border-parchment-100/14 bg-[#0c0c0e] shadow-2xl">
+      <div className="flex max-h-[85vh] w-full max-w-[680px] flex-col border rounded-lg border-parchment-100/14 bg-ink-900 shadow-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-parchment-100/10 p-5">
           <div className="min-w-0">
-            <div className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-vermilion-300">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-vermilion-300">
               Stored chapter index
             </div>
             <h2
               id="library-index-title"
-              className="mt-1 truncate font-display text-[21px] leading-tight text-parchment-50"
+              className="selectable mt-1 truncate font-display text-[21px] leading-tight text-parchment-50"
             >
               {novel.title}
             </h2>
             <div
-              className="mt-1 truncate font-mono text-[10px] text-parchment-600"
+              className="selectable mt-1 truncate font-mono text-[11px] text-parchment-600"
               title={details?.sourceUrl ?? novel.sourceUrl ?? novel.folder}
             >
               {details?.sourceUrl ?? novel.sourceUrl ?? novel.folder}
@@ -1177,7 +1176,7 @@ function IndexDialog({
           </div>
         ) : (
           <>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-b border-parchment-100/8 px-5 py-2.5 text-[10.5px] uppercase tracking-[0.1em]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-b border-parchment-100/8 px-5 py-2.5 text-[11.5px] uppercase tracking-[0.1em]">
               <span className="font-mono tabular-nums text-parchment-300">
                 {details.downloadedChapters.toLocaleString()} /{" "}
                 {details.chapterCount.toLocaleString()} chapters
@@ -1208,7 +1207,7 @@ function IndexDialog({
             </div>
 
             {!details.indexComplete && novel.provenance !== "migrated" && (
-              <div className="border-b border-vermilion-500/20 bg-vermilion-500/[0.06] px-5 py-2.5 text-[11px] leading-relaxed text-vermilion-200">
+              <div className="border-b border-vermilion-500/20 bg-vermilion-500/[0.06] px-5 py-2.5 text-[12px] leading-relaxed text-vermilion-200">
                 The stored index does not prove it covers the whole source.
                 Retry and update are refused until a complete index is fetched.
                 {details.indexDetail ? ` ${details.indexDetail}` : ""}
@@ -1216,7 +1215,7 @@ function IndexDialog({
             )}
 
             {novel.provenance === "migrated" && (
-              <div className="border-b border-gold-400/20 bg-gold-400/[0.05] px-5 py-2.5 text-[11px] leading-relaxed text-gold-200">
+              <div className="border-b border-gold-400/20 bg-gold-400/[0.05] px-5 py-2.5 text-[12px] leading-relaxed text-gold-200">
                 Adopted from a local EPUB. Chapter order follows the EPUB spine,
                 so no remote source index exists and retry/update stay disabled.
                 {details.indexDetail ? ` ${details.indexDetail}` : ""}
@@ -1232,9 +1231,9 @@ function IndexDialog({
                 details.chapters.map((chapter) => (
                   <div
                     key={`${chapter.number}-${chapter.title}`}
-                    className="flex items-center gap-3 border-b border-parchment-100/[0.05] px-5 py-1.5 text-[11.5px] last:border-0"
+                    className="flex items-center gap-3 border-b border-parchment-100/[0.05] px-5 py-1.5 text-[12.5px] last:border-0"
                   >
-                    <span className="w-10 shrink-0 text-right font-mono text-[10.5px] tabular-nums text-parchment-600">
+                    <span className="w-10 shrink-0 text-right font-mono text-[11.5px] tabular-nums text-parchment-600">
                       {chapter.number}
                     </span>
                     <span className="min-w-0 flex-1 truncate text-parchment-300">
@@ -1242,7 +1241,7 @@ function IndexDialog({
                     </span>
                     <span
                       className={cn(
-                        "shrink-0 text-[9.5px] font-semibold uppercase tracking-[0.1em]",
+                        "shrink-0 text-[11px] font-semibold uppercase tracking-[0.1em]",
                         chapter.downloaded && chapter.file
                           ? "text-jade-400"
                           : "text-gold-300",
@@ -1256,7 +1255,7 @@ function IndexDialog({
             </div>
 
             <div className="flex items-center justify-between gap-3 border-t border-parchment-100/10 px-5 py-3">
-              <span className="truncate font-mono text-[10px] text-parchment-600" title={details.folder}>
+              <span className="truncate font-mono text-[11px] text-parchment-600" title={details.folder}>
                 {details.folder}
               </span>
               <button type="button" onClick={onClose} className="btn-secondary">
@@ -1304,14 +1303,14 @@ function StorageStat({
   detail: string;
 }) {
   return (
-    <div className="border border-parchment-100/[0.06] bg-parchment-100/[0.015] px-3 py-2">
-      <div className="text-[9.5px] font-semibold uppercase tracking-[0.14em] text-parchment-600">
+    <div className="border rounded-lg border-parchment-100/[0.06] bg-parchment-100/[0.015] px-3 py-2">
+      <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-parchment-600">
         {label}
       </div>
       <div className="mt-1 font-mono text-[15px] tabular-nums text-parchment-200">
         {value}
       </div>
-      <div className="mt-0.5 text-[10.5px] text-parchment-600">{detail}</div>
+      <div className="mt-0.5 text-[11.5px] text-parchment-600">{detail}</div>
     </div>
   );
 }
@@ -1334,15 +1333,15 @@ function CleanupDialog({
   const bytes = partials ? storage.partialBytes : storage.workBytes;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[4px] animate-fade-in p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="library-cleanup-title"
     >
-      <div className="w-full max-w-[480px] border border-parchment-100/14 bg-[#0c0c0e] p-5 shadow-2xl">
+      <div className="w-full max-w-[480px] border rounded-lg border-parchment-100/14 bg-ink-900 p-5 shadow-2xl">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <div className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-vermilion-300">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-danger-300">
               Destructive action
             </div>
             <h2
@@ -1396,7 +1395,7 @@ function CleanupDialog({
             type="button"
             onClick={onConfirm}
             disabled={busy || count === 0}
-            className="btn-primary"
+            className="btn-primary btn-danger"
           >
             {busy ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={2} />
@@ -1427,15 +1426,15 @@ function FasterSourceDialog({
   const alternative = report.alternative;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[4px] animate-fade-in p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="library-faster-title"
     >
-      <div className="w-full max-w-[520px] border border-parchment-100/14 bg-[#0c0c0e] p-5 shadow-2xl">
+      <div className="w-full max-w-[520px] border rounded-lg border-parchment-100/14 bg-ink-900 p-5 shadow-2xl">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <div className="flex items-center gap-1.5 text-[9.5px] font-semibold uppercase tracking-[0.18em] text-gold-300">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-300">
               <Zap className="h-3 w-3" strokeWidth={2} />
               Measured host comparison
             </div>
@@ -1457,22 +1456,22 @@ function FasterSourceDialog({
           </button>
         </div>
 
-        <div className="mt-3 space-y-2 border border-parchment-100/10 bg-black/25 p-3">
+        <div className="mt-3 space-y-2 border rounded-lg border-parchment-100/10 bg-ink-950/70 p-3">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="section-label">Stored source</div>
               <div
-                className="mt-0.5 truncate font-mono text-[11px] text-parchment-300"
+                className="mt-0.5 truncate font-mono text-[12px] text-parchment-300"
                 title={novel.sourceUrl ?? undefined}
               >
                 {report.currentHost ?? hostFromUrl(novel.sourceUrl ?? "")}
               </div>
             </div>
             <div className="shrink-0 text-right">
-              <div className="text-[9.5px] uppercase tracking-[0.12em] text-parchment-600">
+              <div className="text-[11px] uppercase tracking-[0.12em] text-parchment-600">
                 Last run
               </div>
-              <div className="mt-0.5 font-mono text-[10.5px] tabular-nums text-parchment-400">
+              <div className="mt-0.5 font-mono text-[11.5px] tabular-nums text-parchment-400">
                 {novel.crawl
                   ? formatPace(novel.crawl.chaptersPerMinute)
                   : "no pace measured"}
@@ -1483,24 +1482,24 @@ function FasterSourceDialog({
           {alternative && (
             <div className="flex items-start justify-between gap-3 border-t border-parchment-100/8 pt-2">
               <div className="min-w-0">
-                <div className="text-[9.5px] font-semibold uppercase tracking-[0.12em] text-jade-300/90">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-jade-300/90">
                   Measured cheaper
                 </div>
                 <div
-                  className="mt-0.5 truncate font-mono text-[11px] text-jade-200"
+                  className="mt-0.5 truncate font-mono text-[12px] text-jade-200"
                   title={alternative.url}
                 >
                   {alternative.host}
                 </div>
-                <div className="mt-0.5 truncate text-[10.5px] text-parchment-500">
+                <div className="mt-0.5 truncate text-[11.5px] text-parchment-500">
                   {alternative.title} · {alternative.detail}
                 </div>
               </div>
               <div className="shrink-0 text-right">
-                <div className="text-[9.5px] uppercase tracking-[0.12em] text-parchment-600">
+                <div className="text-[11px] uppercase tracking-[0.12em] text-parchment-600">
                   Match
                 </div>
-                <div className="mt-0.5 font-mono text-[10.5px] tabular-nums text-jade-300">
+                <div className="mt-0.5 font-mono text-[11.5px] tabular-nums text-jade-300">
                   {Math.round(alternative.confidence * 100)}%
                 </div>
               </div>
@@ -1511,7 +1510,7 @@ function FasterSourceDialog({
         <p className="mt-3 text-[12px] leading-relaxed text-parchment-400">
           {report.note}
         </p>
-        <p className="mt-1.5 text-[10.5px] leading-relaxed text-parchment-600">
+        <p className="mt-1.5 text-[11.5px] leading-relaxed text-parchment-600">
           Nothing switches automatically. The existing folder keeps its stored
           source URL and every file already downloaded.
         </p>

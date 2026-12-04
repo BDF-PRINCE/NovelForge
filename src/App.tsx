@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Page } from "@/types";
 import { usePageRoute } from "@/lib/routing";
+import { readPref, writePref } from "@/lib/prefs";
 import { useDownloadManager } from "@/hooks/useDownloadManager";
 import { Sidebar } from "@/components/shell/Sidebar";
 import { Titlebar } from "@/components/shell/Titlebar";
 import { RightRail } from "@/components/shell/RightRail";
 import { NoticeToast } from "@/components/ui/NoticeToast";
+import { ThemeDropdown } from "@/components/ui/ThemePicker";
 import { HomePage } from "@/pages/HomePage";
 import { WebnovelPage } from "@/pages/WebnovelPage";
 import { MangaPage } from "@/pages/MangaPage";
@@ -28,6 +30,15 @@ export default function App() {
   const [page, setPage] = usePageRoute();
   const [seed, setSeed] = useState<SearchSeed>({ query: "", nonce: 0 });
   const mainRef = useRef<HTMLElement>(null);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(
+    () => readPref("sidebar", "expanded", ["expanded", "collapsed"]) === "collapsed",
+  );
+  const toggleSidebar = useCallback(() => {
+    setSidebarCollapsed((current) => {
+      writePref("sidebar", current ? "expanded" : "collapsed");
+      return !current;
+    });
+  }, []);
 
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });
@@ -88,34 +99,31 @@ export default function App() {
   }, [enginesTotal, manager, openNovelSearch, page, readyCount, seed]);
 
   return (
-    <div className="app-ambient relative flex h-screen min-h-0 overflow-hidden bg-[#08090a] text-parchment-300">
-      <Sidebar
-        page={page}
-        onNavigate={setPage}
-        activeCount={manager.activeTasks.length}
-        libraryCount={manager.library.novels?.length ?? 0}
-        libraryBytes={manager.library.stats.totalBytes}
-        onOpenDownloads={() => void manager.openDownloads()}
-      />
+    <div className="relative flex h-screen min-h-0 flex-col overflow-hidden bg-ink-900 text-parchment-300">
+      <Titlebar
+        sidebarCollapsed={sidebarCollapsed}
+        onToggleSidebar={toggleSidebar}
+        onOpenFolder={() => void manager.openDownloads()}
+      >
+        <ThemeDropdown />
+      </Titlebar>
 
-      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
-        <Titlebar
+      <div className="flex min-h-0 flex-1">
+        <Sidebar
           page={page}
-          online={readyCount === enginesTotal}
+          collapsed={sidebarCollapsed}
+          onNavigate={setPage}
           activeCount={manager.activeTasks.length}
+          libraryCount={manager.library.novels?.length ?? 0}
+          onDonate={(to) => void manager.openDonation(to)}
         />
 
-        <div className="flex min-h-0 flex-1">
-          <div className="flex min-w-0 flex-1 flex-col">
-            <main
-              ref={mainRef}
-              className="min-h-0 flex-1 overflow-y-auto px-4 pb-10 pt-4 sm:px-6 xl:px-8 xl:pt-6"
-            >
-              <div className="mx-auto min-h-full w-full min-w-0 max-w-[1680px] animate-fade-in">
-                {content}
-              </div>
-            </main>
-          </div>
+        <div className="flex min-h-0 min-w-0 flex-1">
+          <main ref={mainRef} className="content-area">
+            <div key={page} className="page-enter mx-auto min-h-full w-full min-w-0 max-w-[1680px]">
+              {content}
+            </div>
+          </main>
 
           {showRail && (
             <RightRail
@@ -142,29 +150,23 @@ export default function App() {
       </div>
 
       {manager.quitRequested && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm">
+        <div className="modal-overlay">
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="quit-title"
-            className="panel w-full max-w-md p-6"
+            className="modal w-full max-w-md"
           >
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-300">
-              Download in progress
-            </p>
-            <h2
-              id="quit-title"
-              className="mt-2 font-display text-[24px] text-parchment-50"
-            >
+            <h2 id="quit-title" className="text-[16px] font-semibold text-parchment-50">
               Close NovelForge?
             </h2>
-            <p className="mt-2 text-[14px] leading-relaxed text-parchment-400">
+            <p className="mt-3 text-[13.5px] leading-relaxed text-parchment-400">
               {manager.activeTasks.length} download
               {manager.activeTasks.length === 1 ? " is" : "s are"} still running.
               Closing stops them and marks them interrupted. Partial files stay
               on disk, and you can resume from Downloads after the next launch.
             </p>
-            <div className="mt-5 flex flex-wrap justify-end gap-2">
+            <div className="mt-6 flex flex-wrap justify-end gap-2">
               <button
                 type="button"
                 className="btn-secondary"
@@ -174,7 +176,7 @@ export default function App() {
               </button>
               <button
                 type="button"
-                className="btn-primary"
+                className="btn-primary btn-danger h-8 px-4"
                 onClick={() => void manager.confirmQuit()}
               >
                 Stop and quit
@@ -184,7 +186,7 @@ export default function App() {
         </div>
       )}
 
-      <div className="pointer-events-none fixed bottom-5 right-5 z-50">
+      <div className="pointer-events-none fixed bottom-6 right-6 z-50">
         {manager.notice && (
           <NoticeToast
             notice={manager.notice}

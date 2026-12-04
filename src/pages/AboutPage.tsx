@@ -2,8 +2,6 @@ import {
   Archive,
   BookMarked,
   BookOpenText,
-  CircuitBoard,
-  Coffee,
   Compass,
   Cpu,
   ExternalLink,
@@ -15,11 +13,12 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useState } from "react";
-import { errorMessage, type DownloadManager } from "@/hooks/useDownloadManager";
+import type { DownloadManager } from "@/hooks/useDownloadManager";
 import { copyText } from "@/lib/clipboard";
 import { api } from "@/lib/tauri";
 import { formatBytes } from "@/lib/utils";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { SupportCard } from "@/components/ui/Support";
 import { ForgeMark } from "@/components/ui/ForgeMark";
 
 const ENGINES = [
@@ -52,15 +51,6 @@ const ENGINES = [
   },
 ] as const;
 
-const STACK = [
-  "Tauri 2",
-  "React 19",
-  "TypeScript",
-  "Tailwind CSS 4",
-  "Rust",
-  "Tokio",
-] as const;
-
 const PIPELINE = [
   {
     icon: Compass,
@@ -86,14 +76,6 @@ const PIPELINE = [
     detail:
       "Writes cover, metadata.json, index.json, chapters.html, chapter XHTML and one container. Chapters are structured as they arrive, so a long crawl is readable and crash-safe before the export finishes; partial output is kept on failure.",
   },
-] as const;
-
-const ENGINEERING = [
-  "Rust + Tokio job engine with process isolation",
-  "Declarative source registry with verified adapters and parsers",
-  "TTL caches for search, author pages, summaries and indexes",
-  "Fail-closed index and container verification before import",
-  "Tauri shell: Linux and Windows installed and launched; macOS awaits runtime validation",
 ] as const;
 
 export function AboutPage({ manager }: { manager: DownloadManager }) {
@@ -122,20 +104,11 @@ export function AboutPage({ manager }: { manager: DownloadManager }) {
     setDiagState("manual");
   };
 
-  const openDonation = async () => {
-    try {
-      await api.openDonation();
-    } catch (error) {
-      manager.showNotice("error", "Could not open Ko-fi", errorMessage(error));
-    }
-  };
-
   return (
     <div className="space-y-4">
       <PageHeader
-        eyebrow="The studio"
         title="About NovelForge"
-        description="A Rust-backed download studio with its own resolver, transport policy, verification pipeline and structured library — no account, no cloud, no telemetry."
+        description="Version, credits, the engines behind each download, and diagnostics."
         actions={
           <button
             type="button"
@@ -148,14 +121,10 @@ export function AboutPage({ manager }: { manager: DownloadManager }) {
         }
       />
 
-      <section className="panel hero-surface noise-overlay relative overflow-hidden p-6">
-        <span className="vertical-text absolute right-5 top-5 hidden select-none font-display text-[13px] tracking-[0.36em] text-parchment-100/15 sm:block">
-          書庫
-        </span>
+      <section className="panel about-intro p-5">
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
-          <div className="relative flex h-16 w-16 shrink-0 items-center justify-center border border-parchment-100/12 bg-black/35 shadow-[inset_0_1px_0_rgba(232,227,216,0.05)]">
+          <div className="relative flex h-16 w-16 shrink-0 items-center justify-center border rounded-lg border-parchment-100/12 bg-ink-950/70 shadow-[inset_0_1px_0_rgba(232,227,216,0.05)]">
             <ForgeMark className="h-9 w-9 text-vermilion-400" />
-            <span className="absolute -right-1 -top-1 h-2 w-2 bg-vermilion-500" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -164,68 +133,36 @@ export function AboutPage({ manager }: { manager: DownloadManager }) {
               </h2>
               <span className="chip chip-vermilion">v{info?.version ?? "0.1.0"}</span>
               <span className="chip">build {info?.commit ?? "dev"}</span>
-              <span className="chip">Local-first</span>
             </div>
             <p className="mt-2 max-w-[620px] text-[13px] leading-relaxed text-parchment-400">
-              NovelForge is a self-contained desktop pipeline, not a skin over a
-              command line. The Rust/Tokio backend resolves titles and authors,
-              drives maintained download engines, applies per-host transport
-              policy, proves each chapter index complete, audits every EPUB or
-              CBZ, and writes a structured library you own.
+              Downloads webnovels, manga and e-books through lncrawl, gallery-dl
+              and aget, then checks every file before it reaches your library.
+              Everything stays on this computer.
             </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {STACK.map((item) => (
-                <span key={item} className="chip">
-                  {item}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
       </section>
 
-      <section className="panel relative overflow-hidden p-5">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-vermilion-500/10 blur-3xl" />
-        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-vermilion-500/30 bg-vermilion-500/[0.08]">
-            <Coffee className="h-5 w-5 text-vermilion-300" strokeWidth={1.7} />
-          </span>
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-display text-[21px] font-semibold leading-none text-parchment-50">
-                Buy me a coffee
-              </h2>
-              <span className="chip chip-vermilion">Optional</span>
-            </div>
-            <p className="mt-2 max-w-[640px] text-[12px] leading-relaxed text-parchment-500">
-              NovelForge is free and open source: no ads, no account, no
-              telemetry. If it saves you a few hours of crawling, a one-off tip
-              pays for test machines, build time and keeping the three engines
-              patched.
-            </p>
-            <p className="mt-1 font-mono text-[10.5px] text-parchment-600">
-              ko-fi.com/zephyyyy
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => void openDonation()}
-            className="btn-primary h-10 shrink-0 gap-2 px-5 text-[12px]"
-          >
-            <Coffee className="h-4 w-4" strokeWidth={1.8} />
-            Support on Ko-fi
-          </button>
-        </div>
-      </section>
+      <div className="grid grid-cols-1 gap-2.5">
+        <SupportCard
+          title="Buy me a coffee"
+          user="zephyyyy"
+          label="Buy me a coffee"
+          onDonate={() => void manager.openDonation("author")}
+        />
+        <SupportCard
+          title="Buy the designer a coffee"
+          user="BDF-PRINCE"
+          label="Buy the designer a coffee"
+          onDonate={() => void manager.openDonation("designer")}
+        />
+      </div>
 
       <section className="panel p-4 sm:p-5">
         <div className="flex items-center gap-2">
           <Cpu className="h-3.5 w-3.5 text-vermilion-300/80" strokeWidth={1.8} />
           <span className="text-[13px] font-semibold text-parchment-200">
             The pipeline, end to end
-          </span>
-          <span className="ml-auto hidden font-mono text-[11px] uppercase tracking-[0.14em] text-parchment-600 sm:block">
-            resolve → fetch → verify → archive
           </span>
         </div>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -234,20 +171,20 @@ export function AboutPage({ manager }: { manager: DownloadManager }) {
             return (
               <div
                 key={step.title}
-                className="relative border border-parchment-100/[0.055] bg-parchment-100/[0.015] p-3"
+                className="relative border rounded-lg border-parchment-100/[0.055] bg-parchment-100/[0.015] p-3"
               >
                 <div className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center border border-vermilion-500/25 bg-vermilion-500/[0.07]">
+                  <span className="flex h-7 w-7 items-center justify-center border rounded-lg border-vermilion-500/25 bg-vermilion-500/[0.07]">
                     <Icon className="h-3.5 w-3.5 text-vermilion-300" strokeWidth={1.7} />
                   </span>
                   <span className="text-[13px] font-semibold text-parchment-200">
                     {step.title}
                   </span>
-                  <span className="ml-auto font-mono text-[11px] tabular-nums text-parchment-600">
+                  <span className="ml-auto font-mono text-[12px] tabular-nums text-parchment-600">
                     0{index + 1}
                   </span>
                 </div>
-                <p className="mt-2 text-[11.5px] leading-relaxed text-parchment-500">
+                <p className="mt-2 text-[12.5px] leading-relaxed text-parchment-500">
                   {step.detail}
                 </p>
               </div>
@@ -270,7 +207,7 @@ export function AboutPage({ manager }: { manager: DownloadManager }) {
               return (
                 <div
                   key={engine.name}
-                  className="flex items-start gap-3 border border-parchment-100/[0.055] bg-parchment-100/[0.015] p-3"
+                  className="flex items-start gap-3 border rounded-lg border-parchment-100/[0.055] bg-parchment-100/[0.015] p-3"
                 >
                   <div
                     className={`flex h-9 w-9 shrink-0 items-center justify-center border ${engine.ring}`}
@@ -282,14 +219,14 @@ export function AboutPage({ manager }: { manager: DownloadManager }) {
                       <span className="text-[13px] font-semibold text-parchment-200">
                         {engine.name}
                       </span>
-                      <span className="chip h-[20px] px-1.5 text-[10px]">
+                      <span className="chip h-[20px] px-1.5 text-[11px]">
                         {engine.label}
                       </span>
                     </div>
-                    <p className="mt-1 text-[11.5px] leading-relaxed text-parchment-500">
+                    <p className="mt-1 text-[12.5px] leading-relaxed text-parchment-500">
                       {engine.detail}
                     </p>
-                    <div className="mt-1 flex items-center gap-1 font-mono text-[10.5px] text-parchment-600">
+                    <div className="mt-1 flex items-center gap-1 font-mono text-[11.5px] text-parchment-600">
                       <ExternalLink className="h-2.5 w-2.5" strokeWidth={1.8} />
                       {engine.upstream}
                     </div>
@@ -317,10 +254,10 @@ export function AboutPage({ manager }: { manager: DownloadManager }) {
                 )}`}
               />
               <div className="border-t border-parchment-100/8 pt-2">
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.15em] text-parchment-600">
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.15em] text-parchment-600">
                   Download root
                 </dt>
-                <dd className="mt-1 break-all font-mono text-[11px] leading-relaxed text-parchment-400">
+                <dd className="mt-1 break-all font-mono text-[12px] leading-relaxed text-parchment-400">
                   {info?.downloadDir ?? manager.settings?.downloadDir ?? "—"}
                 </dd>
               </div>
@@ -340,7 +277,7 @@ export function AboutPage({ manager }: { manager: DownloadManager }) {
             </button>
             {manualReport ? (
               <div className="mt-2">
-                <p className="text-[10.5px] leading-relaxed text-gold-300">
+                <p className="text-[11.5px] leading-relaxed text-gold-300">
                   This WebView refused clipboard access. The report is below —
                   click it and press Ctrl+C (⌘C) to copy.
                 </p>
@@ -349,34 +286,16 @@ export function AboutPage({ manager }: { manager: DownloadManager }) {
                   value={manualReport}
                   aria-label="Diagnostics report"
                   onFocus={(event) => event.currentTarget.select()}
-                  className="mt-1 h-44 w-full resize-y border border-parchment-100/12 bg-black/40 p-2 font-mono text-[10.5px] leading-relaxed text-parchment-300 outline-none focus:border-vermilion-500/40"
+                  className="mt-1 h-44 w-full resize-y border rounded-lg border-parchment-100/12 bg-ink-950/70 p-2 font-mono text-[11.5px] leading-relaxed text-parchment-300 outline-none focus:border-vermilion-500/40"
                 />
               </div>
             ) : null}
-            <p className="mt-1.5 text-[10.5px] leading-relaxed text-parchment-600">
+            <p className="mt-1.5 text-[11.5px] leading-relaxed text-parchment-600">
               Versions, tool paths, settings and the last 200 log lines. Home
               paths are shortened; tokens and page text are never included.
             </p>
           </section>
 
-          <section className="panel p-4">
-            <div className="flex items-center gap-2">
-              <CircuitBoard className="h-3.5 w-3.5 text-vermilion-300/80" strokeWidth={1.8} />
-              <span className="text-[13px] font-semibold text-parchment-200">
-                What the backend owns
-              </span>
-            </div>
-            <ul className="mt-3 space-y-2">
-              {ENGINEERING.map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <span className="mt-[7px] h-1 w-1 shrink-0 bg-vermilion-500" />
-                  <span className="text-[11.5px] leading-relaxed text-parchment-500">
-                    {item}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
 
           <section className="panel p-4">
             <div className="flex items-center gap-2">
@@ -385,13 +304,13 @@ export function AboutPage({ manager }: { manager: DownloadManager }) {
                 Responsible use
               </span>
             </div>
-            <p className="mt-2 text-[11.5px] leading-relaxed text-parchment-500">
+            <p className="mt-2 text-[12.5px] leading-relaxed text-parchment-500">
               NovelForge adds its own resolver, transport policy and verification
               around maintained third-party engines. Download only material you
               are allowed to keep, follow each source's terms, and respect the
               law where you live. No DRM circumvention is included or supported.
             </p>
-            <p className="mt-2 text-[11.5px] leading-relaxed text-parchment-600">
+            <p className="mt-2 text-[12.5px] leading-relaxed text-parchment-600">
               The engines are maintained by their own communities; NovelForge
               ships no catalogue data and makes no claim about availability.
             </p>
@@ -405,10 +324,10 @@ export function AboutPage({ manager }: { manager: DownloadManager }) {
 function RuntimeRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <dt className="text-[10.5px] font-semibold uppercase tracking-[0.13em] text-parchment-600">
+      <dt className="text-[11.5px] font-semibold uppercase tracking-[0.13em] text-parchment-600">
         {label}
       </dt>
-      <dd className="truncate font-mono text-[11.5px] tabular-nums text-parchment-300">
+      <dd className="truncate font-mono text-[12.5px] tabular-nums text-parchment-300">
         {value}
       </dd>
     </div>

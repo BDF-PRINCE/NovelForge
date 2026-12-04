@@ -691,6 +691,17 @@ export function useDownloadManager() {
     }
   }, [showNotice]);
 
+  const openDonation = useCallback(
+    async (recipient: "author" | "designer") => {
+      try {
+        await api.openDonation(recipient);
+      } catch (error) {
+        showNotice("error", "Could not open Ko-fi", errorMessage(error));
+      }
+    },
+    [showNotice],
+  );
+
   const clearLogs = useCallback(() => setLogs([]), []);
 
   const orderedTasks = useMemo(() => {
@@ -800,6 +811,7 @@ export function useDownloadManager() {
     getNovelDetails,
     adoptArchive,
     openDownloads,
+    openDonation,
     showNotice,
   };
 }

@@ -31,18 +31,18 @@ export function ProgressCard({
   const value = Math.max(0, Math.min(100, percent));
 
   return (
-    <section className="rounded-[5px] border border-[#302d30] bg-gradient-to-b from-[#111113] to-[#09090b] px-5 pb-5 pt-[22px]">
-      <RailHeading icon={<ProgressGlyph />} title="Scraping Progress" />
+    <section className="rounded-[5px] border border-ink-600 bg-gradient-to-b from-ink-850 to-ink-925 px-5 pb-5 pt-[22px]">
+      <RailHeading icon={<ProgressGlyph />} title="Download progress" />
 
       <div className="mt-5 flex items-baseline justify-between gap-3">
-        <span className="text-[15px] text-[#969295]">Overall Progress</span>
-        <span className="text-[15px] tabular-nums text-[#d8d6d7]">
+        <span className="text-[15px] text-parchment-400">Overall Progress</span>
+        <span className="text-[15px] tabular-nums text-parchment-200">
           {Math.round(value)}%
         </span>
       </div>
-      <div className="mt-2.5 h-[11px] overflow-hidden rounded-[2px] bg-[#292629]">
+      <div className="mt-2.5 h-[11px] overflow-hidden rounded-[2px] bg-ink-700">
         <div
-          className="relative h-full overflow-hidden rounded-[2px] bg-[#8e353b] transition-[width] duration-500 ease-out"
+          className="relative h-full overflow-hidden rounded-[2px] bg-vermilion-600 transition-[width] duration-500 ease-out"
           style={{ width: `${value}%` }}
         >
           {(running || currentTask?.status === "verifying") && (
@@ -79,7 +79,7 @@ export function ProgressCard({
           if (running) onPause(currentTask.id);
           else if (paused) onResume(currentTask.id);
         }}
-        className="mt-6 flex h-[42px] w-full items-center justify-center gap-2 rounded-[4px] border border-[#8d3b40] bg-[#151113] text-[16px] text-[#d8d6d7] transition-colors hover:border-[#a94349] hover:bg-[#1d1416] disabled:border-[#302d30] disabled:bg-transparent disabled:text-[#5d595c]"
+        className="mt-6 flex h-[42px] w-full items-center justify-center gap-2 rounded-[4px] border border-vermilion-600 bg-ink-800 text-[16px] text-parchment-200 transition-colors hover:border-vermilion-500 hover:bg-vermilion-900 disabled:border-ink-600 disabled:bg-transparent disabled:text-parchment-600"
       >
         {paused ? (
           <Play className="h-[15px] w-[15px]" strokeWidth={1.7} />
@@ -89,7 +89,7 @@ export function ProgressCard({
         {paused ? "Resume" : running ? "Pause" : "Idle"}
       </button>
 
-      <div className="mt-3 flex items-center justify-between text-[14px] text-[#777276]">
+      <div className="mt-3 flex items-center justify-between text-[14px] text-parchment-500">
         <span>
           {activeTasks.length > 0
             ? `${activeTasks.length} active ${activeTasks.length === 1 ? "job" : "jobs"}`
@@ -104,8 +104,8 @@ export function ProgressCard({
 function RailHeading({ icon, title }: { icon: React.ReactNode; title: string }) {
   return (
     <div className="flex items-center gap-2.5">
-      <span className="text-[#d8d6d7]">{icon}</span>
-      <h2 className="font-display text-[22px] leading-none text-[#eee9e8]">{title}</h2>
+      <span className="text-parchment-200">{icon}</span>
+      <h2 className="selectable font-display text-[22px] leading-none text-parchment-50">{title}</h2>
     </div>
   );
 }
@@ -121,12 +121,12 @@ function RailRow({
 }) {
   const content = (
     <>
-      <dt className="shrink-0 text-[15px] text-[#969295]">{label}</dt>
+      <dt className="shrink-0 text-[15px] text-parchment-400">{label}</dt>
       <dd
         className={
           onClick
-            ? "min-w-0 truncate text-right text-[15px] text-[#d8d6d7] transition-colors hover:text-[#eee9e8]"
-            : "min-w-0 truncate text-right text-[15px] text-[#d8d6d7]"
+            ? "min-w-0 truncate text-right text-[15px] text-parchment-200 transition-colors hover:text-parchment-50"
+            : "min-w-0 truncate text-right text-[15px] text-parchment-200"
         }
         title={value}
       >

@@ -287,7 +287,6 @@ export function BooksPage({
   return (
     <div className="space-y-4">
       <PageHeader
-        eyebrow="Collection 03 / Books"
         title="EPUB Books"
         description="Search a real catalogue first, then download from free sources. Series are resolved in reading order and every file record is checked against the selected title, author and ISBN."
         actions={
@@ -307,7 +306,7 @@ export function BooksPage({
               <Search className="h-3 w-3 text-vermilion-400" strokeWidth={1.9} />
               <span className="section-label">Catalogue search</span>
             </div>
-            <span className="text-[10px] text-parchment-600">
+            <span className="text-[11px] text-parchment-600">
               {hardcover?.configured ? "Hardcover + Open Library" : "Open Library"}
             </span>
           </div>
@@ -347,7 +346,7 @@ export function BooksPage({
             </div>
 
             <div className="mt-2 flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-parchment-600">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-parchment-600">
                 Try
               </span>
               {EXAMPLES.map((example) => (
@@ -355,7 +354,7 @@ export function BooksPage({
                   key={example}
                   type="button"
                   onClick={() => setQuery(example)}
-                  className="border border-parchment-100/10 px-2 py-1 text-[11px] text-parchment-400 transition-colors hover:border-vermilion-500/45 hover:bg-vermilion-500/[0.06] hover:text-parchment-100"
+                  className="border rounded-lg border-parchment-100/10 px-2 py-1 text-[12px] text-parchment-400 transition-colors hover:border-vermilion-500/45 hover:bg-vermilion-500/[0.06] hover:text-parchment-100"
                 >
                   {example}
                 </button>
@@ -368,7 +367,7 @@ export function BooksPage({
                     onClick={() => setMode(value)}
                     aria-pressed={mode === value}
                     className={cn(
-                      "border px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors",
+                      "border rounded-lg px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors",
                       mode === value
                         ? "border-vermilion-500/50 bg-vermilion-900/25 text-vermilion-100"
                         : "border-parchment-100/10 text-parchment-600 hover:text-parchment-300",
@@ -382,10 +381,10 @@ export function BooksPage({
 
             <div className="mt-4 border-t border-parchment-100/7 pt-3.5">
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-parchment-500">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-parchment-500">
                   Download source
                 </span>
-                <span className="text-[10px] text-parchment-600">
+                <span className="text-[11px] text-parchment-600">
                   Auto order: LibGen → WeLib → Anna’s → Ocean
                 </span>
               </div>
@@ -400,7 +399,7 @@ export function BooksPage({
                       onClick={() => setSource(option.id)}
                       aria-pressed={active}
                       className={cn(
-                        "relative border p-3 text-left transition-colors",
+                        "relative border rounded-lg p-3 text-left transition-colors",
                         active
                           ? "border-vermilion-500/55 bg-vermilion-900/20"
                           : "border-parchment-100/9 bg-transparent hover:border-parchment-100/20 hover:bg-parchment-100/[0.025]",
@@ -417,7 +416,7 @@ export function BooksPage({
                         </span>
                         <span
                           className={cn(
-                            "shrink-0 border px-1 py-[1px] text-[9px] font-semibold uppercase tracking-[0.08em]",
+                            "shrink-0 border rounded-lg px-1 py-[1px] text-[10.5px] font-semibold uppercase tracking-[0.08em]",
                             active
                               ? "border-vermilion-500/40 text-vermilion-200"
                               : "border-parchment-100/10 text-parchment-600",
@@ -426,7 +425,7 @@ export function BooksPage({
                           {option.tag}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-[10.5px] leading-relaxed text-parchment-500">
+                      <p className="mt-1.5 text-[11.5px] leading-relaxed text-parchment-500">
                         {option.detail}
                       </p>
                       <span
@@ -441,7 +440,7 @@ export function BooksPage({
               </div>
 
               {PUBLIC_DOMAIN_SOURCES.has(source) && (
-                <p className="mt-2.5 border-l-2 border-vermilion-500/35 pl-2.5 text-[10.5px] leading-relaxed text-parchment-500">
+                <p className="mt-2.5 border-l-2 border-vermilion-500/35 pl-2.5 text-[11.5px] leading-relaxed text-parchment-500">
                   Opt-in public-domain catalogue. It never joins Auto and only
                   covers older, freely licensed works — search the catalogue
                   again after switching, then Fetch the title you want.
@@ -459,24 +458,24 @@ export function BooksPage({
 
           <div className="mt-3 space-y-2.5">
             <div className="flex items-start gap-2.5">
-              <span className="mt-[1px] font-mono text-[10px] text-vermilion-400/75">01</span>
+              <span className="mt-[1px] font-mono text-[11px] text-vermilion-400/75">01</span>
               <div className="min-w-0">
                 <div className="text-[12px] font-medium text-parchment-200">
                   Hardcover {hardcover?.configured ? "· local token" : "· not configured"}
                 </div>
-                <p className="mt-0.5 text-[10.5px] leading-relaxed text-parchment-600">
+                <p className="mt-0.5 text-[11.5px] leading-relaxed text-parchment-600">
                   Series positions, authors and ISBNs. The token stays in a local
                   file and is sent only to api.hardcover.app.
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-2.5">
-              <span className="mt-[1px] font-mono text-[10px] text-vermilion-400/75">02</span>
+              <span className="mt-[1px] font-mono text-[11px] text-vermilion-400/75">02</span>
               <div className="min-w-0">
                 <div className="text-[12px] font-medium text-parchment-200">
                   Open Library
                 </div>
-                <p className="mt-0.5 text-[10.5px] leading-relaxed text-parchment-600">
+                <p className="mt-0.5 text-[11.5px] leading-relaxed text-parchment-600">
                   No token, no account. Series search uses
                   {" "}
                   <code className="text-parchment-400">series:“name”</code> and falls
@@ -489,18 +488,18 @@ export function BooksPage({
           <button
             type="button"
             onClick={onOpenSettings}
-            className="mt-3 flex items-center justify-between border border-parchment-100/9 bg-parchment-100/[0.018] px-2.5 py-2 text-left transition-colors hover:border-vermilion-500/35"
+            className="mt-3 flex items-center justify-between border rounded-lg border-parchment-100/9 bg-parchment-100/[0.018] px-2.5 py-2 text-left transition-colors hover:border-vermilion-500/35"
           >
-            <span className="text-[11px] text-parchment-300">
+            <span className="text-[12px] text-parchment-300">
               {hardcover?.configured ? "Manage Hardcover token" : "Add a Hardcover token"}
             </span>
             <ChevronRight className="h-3 w-3 text-parchment-600" strokeWidth={1.8} />
           </button>
 
           <div className="mt-3 border-t border-parchment-100/7 pt-3">
-            <div className="flex items-start gap-2 border border-gold-400/20 bg-gold-400/[0.045] px-2.5 py-2">
+            <div className="flex items-start gap-2 border rounded-lg border-gold-400/20 bg-gold-400/[0.045] px-2.5 py-2">
               <ShieldCheck className="mt-[1px] h-3 w-3 shrink-0 text-gold-300" strokeWidth={1.8} />
-              <p className="text-[10.5px] leading-relaxed text-parchment-400">
+              <p className="text-[11.5px] leading-relaxed text-parchment-400">
                 Downloads fail closed. If no file record matches the selected
                 title and author, nothing is shelved.
               </p>
@@ -508,7 +507,7 @@ export function BooksPage({
           </div>
 
           <div className="mt-auto flex items-center justify-between gap-2 border-t border-parchment-100/7 pt-3">
-            <span className="text-[10px] uppercase tracking-[0.12em] text-parchment-600">
+            <span className="text-[11px] uppercase tracking-[0.12em] text-parchment-600">
               Language
             </span>
             <span className="chip">{language || "any"}</span>
@@ -523,10 +522,10 @@ export function BooksPage({
               <Layers className="h-3 w-3 text-vermilion-400" strokeWidth={1.9} />
               <span className="section-label">Catalogue results</span>
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-[10px] text-parchment-600">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] text-parchment-600">
               <span>{results.searched.join(" · ") || "no source answered"}</span>
               {results.cached && (
-                <span className="border border-parchment-100/10 px-1.5 py-[1px] uppercase tracking-[0.08em]">
+                <span className="border rounded-lg border-parchment-100/10 px-1.5 py-[1px] uppercase tracking-[0.08em]">
                   cached{results.cacheAgeSeconds ? ` · ${results.cacheAgeSeconds}s` : ""}
                 </span>
               )}
@@ -538,7 +537,7 @@ export function BooksPage({
               {failures.map((failure) => (
                 <div
                   key={`${failure.source}-${failure.reason}`}
-                  className="flex items-start gap-2 text-[11px] text-gold-200"
+                  className="flex items-start gap-2 text-[12px] text-gold-200"
                 >
                   <AlertTriangle className="mt-[1px] h-3 w-3 shrink-0" strokeWidth={1.8} />
                   <span>
@@ -560,7 +559,7 @@ export function BooksPage({
                       {results.series.name}
                     </span>
                   </div>
-                  <p className="mt-1 text-[10.5px] text-parchment-600">
+                  <p className="mt-1 text-[11.5px] text-parchment-600">
                     {results.series.author || "Unknown author"} ·{" "}
                     {results.series.books.length} catalogue book(s) ·{" "}
                     {results.series.source}
@@ -597,7 +596,7 @@ export function BooksPage({
                         aria-pressed={checked}
                         aria-label={`Select ${book.title}`}
                         className={cn(
-                          "flex h-5 w-5 shrink-0 items-center justify-center border transition-colors",
+                          "flex h-5 w-5 shrink-0 items-center justify-center border rounded-lg transition-colors",
                           checked || done
                             ? "border-vermilion-500/60 bg-vermilion-500/20 text-vermilion-100"
                             : "border-parchment-100/20 text-transparent hover:border-parchment-100/40",
@@ -606,7 +605,7 @@ export function BooksPage({
                         {(checked || done) && <Check className="h-3 w-3" strokeWidth={2.4} />}
                       </button>
 
-                      <span className="w-11 shrink-0 font-mono text-[10px] text-vermilion-300/85">
+                      <span className="w-11 shrink-0 font-mono text-[11px] text-vermilion-300/85">
                         {formatPosition(book.seriesPosition)}
                       </span>
 
@@ -615,22 +614,22 @@ export function BooksPage({
                           src={book.coverUrl}
                           alt=""
                           loading="lazy"
-                          className="h-11 w-8 shrink-0 border border-parchment-100/10 object-cover"
+                          className="h-11 w-8 shrink-0 border rounded-lg border-parchment-100/10 object-cover"
                           onError={(event) => {
                             event.currentTarget.style.visibility = "hidden";
                           }}
                         />
                       ) : (
-                        <span className="flex h-11 w-8 shrink-0 items-center justify-center border border-parchment-100/10 bg-[#0a0a0c]">
+                        <span className="flex h-11 w-8 shrink-0 items-center justify-center border rounded-lg border-parchment-100/10 bg-ink-900">
                           <BookMarked className="h-3 w-3 text-parchment-600" strokeWidth={1.6} />
                         </span>
                       )}
 
                       <div className="min-w-0 flex-1">
-                        <div className="truncate text-[13px] font-medium text-parchment-200">
+                        <div className="selectable truncate text-[13px] font-medium text-parchment-200">
                           {book.title}
                         </div>
-                        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-parchment-600">
+                        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-parchment-600">
                           <span>{authorLine(book)}</span>
                           {book.year && <span>· {book.year}</span>}
                           {book.isbn && <span className="font-mono">· {book.isbn}</span>}
@@ -642,12 +641,12 @@ export function BooksPage({
                       </div>
 
                       {done ? (
-                        <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-jade-300">
+                        <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-jade-300">
                           <Check className="h-3 w-3" strokeWidth={2.2} />
                           queued
                         </span>
                       ) : shelved ? (
-                        <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-jade-300">
+                        <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-jade-300">
                           <Check className="h-3 w-3" strokeWidth={2.2} />
                           shelved
                         </span>
@@ -656,7 +655,7 @@ export function BooksPage({
                           type="button"
                           onClick={() => void queueBook(book)}
                           disabled={!book.released || manager.starting}
-                          className="shrink-0 border border-parchment-100/12 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-parchment-300 transition-colors hover:border-vermilion-500/45 hover:text-vermilion-100 disabled:cursor-not-allowed disabled:opacity-40"
+                          className="shrink-0 border rounded-lg border-parchment-100/12 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-parchment-300 transition-colors hover:border-vermilion-500/45 hover:text-vermilion-100 disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           Download
                         </button>
@@ -670,10 +669,10 @@ export function BooksPage({
 
           <div>
             <div className="flex items-center justify-between bg-parchment-100/[0.012] px-4 py-2">
-              <span className="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-parchment-500">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-parchment-500">
                 {results.series ? "Other book matches" : "Book matches"}
               </span>
-              <span className="text-[10px] text-parchment-600">
+              <span className="text-[11px] text-parchment-600">
                 {results.candidates.length} candidate(s)
               </span>
             </div>
@@ -684,7 +683,7 @@ export function BooksPage({
                 <div className="mt-2.5 text-[13px] font-medium text-parchment-300">
                   {results.series ? "No extra book rows" : "No catalogue match"}
                 </div>
-                <p className="mt-1 max-w-[380px] text-[11.5px] leading-relaxed text-parchment-600">
+                <p className="mt-1 max-w-[380px] text-[12.5px] leading-relaxed text-parchment-600">
                   Try the author, a shorter title, or switch the search mode.
                   Failed sources are listed above; nothing is downloaded until a
                   verified record is selected.
@@ -704,29 +703,29 @@ export function BooksPage({
                         src={book.coverUrl}
                         alt=""
                         loading="lazy"
-                        className="h-12 w-9 shrink-0 border border-parchment-100/10 object-cover"
+                        className="h-12 w-9 shrink-0 border rounded-lg border-parchment-100/10 object-cover"
                         onError={(event) => {
                           event.currentTarget.style.visibility = "hidden";
                         }}
                       />
                     ) : (
-                      <span className="flex h-12 w-9 shrink-0 items-center justify-center border border-parchment-100/10 bg-[#0a0a0c]">
+                      <span className="flex h-12 w-9 shrink-0 items-center justify-center border rounded-lg border-parchment-100/10 bg-ink-900">
                         <BookMarked className="h-3 w-3 text-parchment-600" strokeWidth={1.6} />
                       </span>
                     )}
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="truncate text-[13px] font-medium text-parchment-200">
+                        <span className="selectable truncate text-[13px] font-medium text-parchment-200">
                           {book.title}
                         </span>
                         {book.series && (
-                          <span className="shrink-0 border border-parchment-100/10 px-1 py-[1px] text-[9px] uppercase tracking-[0.08em] text-parchment-600">
+                          <span className="shrink-0 border rounded-lg border-parchment-100/10 px-1 py-[1px] text-[10.5px] uppercase tracking-[0.08em] text-parchment-600">
                             {book.series} {formatPosition(book.seriesPosition)}
                           </span>
                         )}
                       </div>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-parchment-600">
+                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-parchment-600">
                         <span>{authorLine(book)}</span>
                         {book.year && <span>· {book.year}</span>}
                         {book.publisher && <span>· {book.publisher}</span>}
@@ -736,12 +735,12 @@ export function BooksPage({
                     </div>
 
                     {done ? (
-                      <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-jade-300">
+                      <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-jade-300">
                         <Check className="h-3 w-3" strokeWidth={2.2} />
                         queued
                       </span>
                     ) : shelved ? (
-                      <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-jade-300">
+                      <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-jade-300">
                         <Check className="h-3 w-3" strokeWidth={2.2} />
                         shelved
                       </span>
@@ -750,7 +749,7 @@ export function BooksPage({
                         type="button"
                         onClick={() => void queueBook(book)}
                         disabled={manager.starting}
-                        className="btn-secondary h-8 shrink-0 gap-1.5 px-3 text-[10px]"
+                        className="btn-secondary h-8 shrink-0 gap-1.5 px-3 text-[11px]"
                       >
                         <Download className="h-3 w-3" strokeWidth={1.9} />
                         Fetch
@@ -773,7 +772,7 @@ export function BooksPage({
           <button
             type="button"
             onClick={() => void manager.openDownloads()}
-            className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-parchment-400 transition-colors hover:text-vermilion-200"
+            className="flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-parchment-400 transition-colors hover:text-vermilion-200"
           >
             <FolderOpen className="h-3 w-3" strokeWidth={1.8} />
             Open folder
@@ -786,7 +785,7 @@ export function BooksPage({
             <div className="mt-2.5 text-[13px] font-medium text-parchment-300">
               No books shelved yet
             </div>
-            <p className="mt-1 max-w-[340px] text-[11.5px] leading-relaxed text-parchment-600">
+            <p className="mt-1 max-w-[340px] text-[12.5px] leading-relaxed text-parchment-600">
               Search for a series or a title above, pick the exact record, and
               queue it. Verified EPUBs appear here and in the library.
             </p>
@@ -801,14 +800,14 @@ export function BooksPage({
                 title={entry.path}
                 className="group flex w-full items-center gap-3 border-b border-parchment-100/[0.055] px-4 py-2.5 text-left last:border-0 transition-colors hover:bg-parchment-100/[0.025]"
               >
-                <span className="flex h-8 w-7 shrink-0 items-center justify-center border border-parchment-100/12 bg-[#0a0a0c] font-mono text-[9px] font-semibold uppercase tracking-[0.06em] text-parchment-400">
+                <span className="flex h-8 w-7 shrink-0 items-center justify-center border rounded-lg border-parchment-100/12 bg-ink-900 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-parchment-400">
                   {entry.kind}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-medium text-parchment-200 transition-colors group-hover:text-parchment-50">
+                  <span className="selectable block truncate text-[13px] font-medium text-parchment-200 transition-colors group-hover:text-parchment-50">
                     {entry.name}
                   </span>
-                  <span className="mt-0.5 block text-[10px] uppercase tracking-[0.1em] text-parchment-600">
+                  <span className="mt-0.5 block text-[11px] uppercase tracking-[0.1em] text-parchment-600">
                     {formatBytes(entry.size)} · {formatDate(entry.modified)}
                   </span>
                 </span>

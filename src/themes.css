@@ -1,0 +1,292 @@
+/* Theme palettes, carried over from Scholium so both apps share one look.
+   `data-theme` on <html> picks the palette; every colour in the UI resolves
+   from these tokens (see the palette bridge in styles.css). */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-primary: #fafafa;
+  --bg-secondary: #f5f5f4;
+  --bg-tertiary: #eeeeec;
+  --bg-sidebar: #f5f5f4;
+  --bg-sidebar-hover: rgba(0, 0, 0, 0.05);
+  --sidebar-active-icon: #0d826a;
+  --text-primary: #18181b;
+  --text-secondary: #71717a;
+  --text-sidebar: #52525b;
+  --text-sidebar-active: #18181b;
+  --accent: #1abc9c;
+  --accent-hover: #16a085;
+  --border: #e4e4e7;
+  --shadow: rgba(0, 0, 0, 0.06);
+  --card-bg: #ffffff;
+  --card-hover: #fafafa;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #202020;
+  --bg-tertiary: #262626;
+  --bg-sidebar: #181818;
+  --bg-sidebar-hover: rgba(255, 255, 255, 0.05);
+  --sidebar-active-icon: var(--accent);
+  --text-primary: #ececec;
+  --text-secondary: #9b9b9b;
+  --text-sidebar: #a3a3a3;
+  --text-sidebar-active: #ffffff;
+  --accent: #1abc9c;
+  --accent-hover: #22c9a9;
+  --border: rgba(255, 255, 255, 0.07);
+  --shadow: rgba(0, 0, 0, 0.4);
+  --card-bg: #222222;
+  --card-hover: #262626;
+}
+
+[data-theme="sepia"] {
+  color-scheme: light;
+  --bg-primary: #f4ecd8;
+  --bg-secondary: #ece3cd;
+  --bg-tertiary: #e2d6ba;
+  --bg-sidebar: #ece3cd;
+  --bg-sidebar-hover: rgba(93, 64, 55, 0.06);
+  --sidebar-active-icon: #6d4c41;
+  --text-primary: #4b3b30;
+  --text-secondary: #8d6e63;
+  --text-sidebar: #7a5f52;
+  --text-sidebar-active: #3e2f26;
+  --accent: #a1887f;
+  --accent-hover: #8d6e63;
+  --border: #ddd0b6;
+  --shadow: rgba(0, 0, 0, 0.08);
+  --card-bg: #faf3e0;
+  --card-hover: #f4ecd8;
+}
+
+[data-theme="dracula"] {
+  color-scheme: dark;
+  --bg-primary: #282a36;
+  --bg-secondary: #2f313f;
+  --bg-tertiary: #3a3d4d;
+  --bg-sidebar: #23242f;
+  --bg-sidebar-hover: rgba(248, 248, 242, 0.05);
+  --sidebar-active-icon: var(--accent);
+  --text-primary: #f8f8f2;
+  --text-secondary: #8b90a5;
+  --text-sidebar: #a9adc0;
+  --text-sidebar-active: #f8f8f2;
+  --accent: #ff79c6;
+  --accent-hover: #ff6bc6;
+  --border: rgba(248, 248, 242, 0.08);
+  --shadow: rgba(0, 0, 0, 0.3);
+  --card-bg: #2f313f;
+  --card-hover: #35384a;
+}
+
+[data-theme="catppuccin"] {
+  color-scheme: dark;
+  --bg-primary: #1e1e2e;
+  --bg-secondary: #242438;
+  --bg-tertiary: #313244;
+  --bg-sidebar: #181825;
+  --bg-sidebar-hover: rgba(205, 214, 244, 0.05);
+  --sidebar-active-icon: var(--accent);
+  --text-primary: #cdd6f4;
+  --text-secondary: #a6adc8;
+  --text-sidebar: #b0b8d0;
+  --text-sidebar-active: #cdd6f4;
+  --accent: #f5c2e7;
+  --accent-hover: #f2b8e3;
+  --border: rgba(205, 214, 244, 0.08);
+  --shadow: rgba(0, 0, 0, 0.3);
+  --card-bg: #242438;
+  --card-hover: #2a2a40;
+}
+
+[data-theme="nord"] {
+  color-scheme: dark;
+  --bg-primary: #2e3440;
+  --bg-secondary: #353c4a;
+  --bg-tertiary: #3f4757;
+  --bg-sidebar: #292f3a;
+  --bg-sidebar-hover: rgba(236, 239, 244, 0.05);
+  --sidebar-active-icon: var(--accent);
+  --text-primary: #eceff4;
+  --text-secondary: #a7b1bf;
+  --text-sidebar: #b8c2cf;
+  --text-sidebar-active: #eceff4;
+  --accent: #88c0d0;
+  --accent-hover: #81a1c1;
+  --border: rgba(236, 239, 244, 0.08);
+  --shadow: rgba(0, 0, 0, 0.3);
+  --card-bg: #353c4a;
+  --card-hover: #3b4252;
+}
+
+[data-theme="gruvbox"] {
+  color-scheme: dark;
+  --bg-primary: #282828;
+  --bg-secondary: #32302c;
+  --bg-tertiary: #3c3836;
+  --bg-sidebar: #232323;
+  --bg-sidebar-hover: rgba(235, 219, 178, 0.05);
+  --sidebar-active-icon: var(--accent);
+  --text-primary: #ebdbb2;
+  --text-secondary: #a89984;
+  --text-sidebar: #bdae93;
+  --text-sidebar-active: #ebdbb2;
+  --accent: #fabd2f;
+  --accent-hover: #fabd2f;
+  --border: rgba(235, 219, 178, 0.08);
+  --shadow: rgba(0, 0, 0, 0.3);
+  --card-bg: #32302c;
+  --card-hover: #3c3836;
+}
+
+[data-theme="everforest"] {
+  color-scheme: dark;
+  --bg-primary: #2d353b;
+  --bg-secondary: #333d44;
+  --bg-tertiary: #3d484d;
+  --bg-sidebar: #272e33;
+  --bg-sidebar-hover: rgba(211, 198, 170, 0.05);
+  --sidebar-active-icon: var(--accent);
+  --text-primary: #d3c6aa;
+  --text-secondary: #9da9a0;
+  --text-sidebar: #b5c0b4;
+  --text-sidebar-active: #d3c6aa;
+  --accent: #a7c080;
+  --accent-hover: #98bc70;
+  --border: rgba(211, 198, 170, 0.08);
+  --shadow: rgba(0, 0, 0, 0.3);
+  --card-bg: #333d44;
+  --card-hover: #3a454b;
+}
+
+[data-theme="solarized"] {
+  color-scheme: dark;
+  --bg-primary: #002b36;
+  --bg-secondary: #06323d;
+  --bg-tertiary: #0a4350;
+  --bg-sidebar: #01232b;
+  --bg-sidebar-hover: rgba(253, 246, 227, 0.05);
+  --sidebar-active-icon: var(--accent);
+  --text-primary: #fdf6e3;
+  --text-secondary: #93a1a1;
+  --text-sidebar: #a9bdb9;
+  --text-sidebar-active: #fdf6e3;
+  --accent: #268bd2;
+  --accent-hover: #2aa198;
+  --border: rgba(253, 246, 227, 0.08);
+  --shadow: rgba(0, 0, 0, 0.3);
+  --card-bg: #06323d;
+  --card-hover: #0a3d4a;
+}
+
+[data-theme="tokyo-night"] {
+  color-scheme: dark;
+  --bg-primary: #1a1b26;
+  --bg-secondary: #1f2335;
+  --bg-tertiary: #292e42;
+  --bg-sidebar: #16161e;
+  --bg-sidebar-hover: rgba(192, 202, 245, 0.08);
+  --sidebar-active-icon: var(--accent);
+  --text-primary: #c0caf5;
+  --text-secondary: #565f89;
+  --text-sidebar: #9aa5ce;
+  --text-sidebar-active: #c0caf5;
+  --accent: #bb9af7;
+  --accent-hover: #a377f5;
+  --border: #292e42;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --card-bg: #1f2335;
+  --card-hover: #292e42;
+}
+
+[data-theme="rose-pine"] {
+  color-scheme: dark;
+  --bg-primary: #191724;
+  --bg-secondary: #1f1d2e;
+  --bg-tertiary: #26233a;
+  --bg-sidebar: #191724;
+  --bg-sidebar-hover: rgba(224, 222, 244, 0.08);
+  --sidebar-active-icon: var(--accent);
+  --text-primary: #e0def4;
+  --text-secondary: #908caa;
+  --text-sidebar: #908caa;
+  --text-sidebar-active: #e0def4;
+  --accent: #eb6f92;
+  --accent-hover: #d55f7f;
+  --border: #26233a;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --card-bg: #1f1d2e;
+  --card-hover: #26233a;
+}
+
+[data-theme="one-dark"] {
+  color-scheme: dark;
+  --bg-primary: #282c34;
+  --bg-secondary: #21252b;
+  --bg-tertiary: #3e4451;
+  --bg-sidebar: #21252b;
+  --bg-sidebar-hover: rgba(171, 178, 191, 0.08);
+  --sidebar-active-icon: var(--accent);
+  --text-primary: #abb2bf;
+  --text-secondary: #5c6370;
+  --text-sidebar: #abb2bf;
+  --text-sidebar-active: #abb2bf;
+  --accent: #61afef;
+  --accent-hover: #529bce;
+  --border: #3e4451;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --card-bg: #21252b;
+  --card-hover: #2c313a;
+}
+
+[data-theme="monokai"] {
+  color-scheme: dark;
+  --bg-primary: #272822;
+  --bg-secondary: #1e1f1c;
+  --bg-tertiary: #3e3d32;
+  --bg-sidebar: #1e1f1c;
+  --bg-sidebar-hover: rgba(248, 248, 242, 0.08);
+  --sidebar-active-icon: var(--accent);
+  --text-primary: #f8f8f2;
+  --text-secondary: #75715e;
+  --text-sidebar: #c5c8b6;
+  --text-sidebar-active: #f8f8f2;
+  --accent: #a6e22e;
+  --accent-hover: #9dd023;
+  --border: #3e3d32;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --card-bg: #1e1f1c;
+  --card-hover: #272822;
+}
+
+/* Tokens every palette derives from its base colours. The status hues stay
+   fixed so a failed job reads as an error whatever the accent is. */
+:root {
+  --bg-sidebar-active: color-mix(in srgb, var(--accent) 16%, transparent);
+  /* Every palette accent is mid-to-light, so a deep shade of it is legible. */
+  --on-accent: color-mix(in srgb, var(--accent) 22%, #000);
+  --danger: #e5534b;
+  --success: #3fae7a;
+  --warning: #d9a03f;
+
+  --accent-strong: color-mix(in srgb, var(--accent) 45%, var(--text-primary));
+  --accent-text: color-mix(in srgb, var(--accent) 68%, var(--text-primary));
+  --accent-soft: color-mix(in srgb, var(--accent) 85%, var(--text-primary));
+  --accent-deep: color-mix(in srgb, var(--accent) 60%, var(--bg-primary));
+  --accent-tint: color-mix(in srgb, var(--accent) 30%, var(--bg-primary));
+  --accent-wash: color-mix(in srgb, var(--accent) 16%, var(--bg-primary));
+  --danger-text: color-mix(in srgb, var(--danger) 72%, var(--text-primary));
+  --success-text: color-mix(in srgb, var(--success) 70%, var(--text-primary));
+  --warning-text: color-mix(in srgb, var(--warning) 70%, var(--text-primary));
+
+  --text-strong: color-mix(in srgb, var(--text-primary) 88%, var(--text-secondary));
+  --text-body: color-mix(in srgb, var(--text-primary) 62%, var(--text-secondary));
+  --text-muted: color-mix(in srgb, var(--text-secondary) 82%, var(--bg-primary));
+  --text-faint: color-mix(in srgb, var(--text-secondary) 68%, var(--bg-primary));
+  --text-ghost: color-mix(in srgb, var(--text-secondary) 48%, var(--bg-primary));
+  --border-strong: color-mix(in srgb, var(--text-secondary) 28%, var(--bg-primary));
+}

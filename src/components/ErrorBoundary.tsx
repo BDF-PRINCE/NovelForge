@@ -41,9 +41,9 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (!this.state.error) return this.props.children;
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#08090a] px-6 text-parchment-300">
+      <div className="flex min-h-screen items-center justify-center bg-ink-900 px-6 text-parchment-300">
         <div className="panel w-full max-w-xl p-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-vermilion-300">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-danger-300">
             Interface error
           </p>
           <h1 className="mt-2 font-display text-[26px] text-parchment-50">
@@ -53,7 +53,7 @@ export class ErrorBoundary extends Component<Props, State> {
             Downloads already running may still finish. Reload the window, then
             copy diagnostics from About if the problem returns.
           </p>
-          <pre className="mt-4 max-h-48 overflow-auto border border-parchment-100/10 bg-black/40 p-3 font-mono text-[11px] leading-relaxed text-parchment-500">
+          <pre className="mt-4 max-h-48 overflow-auto border rounded-lg border-parchment-100/10 bg-ink-950/70 p-3 font-mono text-[12px] leading-relaxed text-parchment-500">
             {this.state.error.message}
             {this.state.error.stack ? `\n\n${this.state.error.stack}` : ""}
           </pre>

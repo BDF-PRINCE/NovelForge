@@ -1,15 +1,9 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AboutPage } from "@/pages/AboutPage";
 import type { DownloadManager } from "@/hooks/useDownloadManager";
 
-const { openDonation } = vi.hoisted(() => ({
-  openDonation: vi.fn(async () => {}),
-}));
-
-vi.mock("@/lib/tauri", () => ({
-  api: { openDonation },
-}));
+const openDonation = vi.fn(async () => {});
 
 function manager(): DownloadManager {
   return {
@@ -30,6 +24,7 @@ function manager(): DownloadManager {
     settings: null,
     openDownloads: vi.fn(async () => {}),
     showNotice: vi.fn(),
+    openDonation,
   } as unknown as DownloadManager;
 }
 
@@ -38,11 +33,15 @@ describe("AboutPage support", () => {
     openDonation.mockClear();
   });
 
-  it("opens the Ko-fi page from the support panel", async () => {
+  it("sends each Ko-fi badge to the right person", () => {
     render(<AboutPage manager={manager()} />);
 
-    fireEvent.click(screen.getByRole("button", { name: /support on ko-fi/i }));
+    expect(screen.getByText("zephyyyy")).toBeInTheDocument();
+    expect(screen.getByText("BDF-PRINCE")).toBeInTheDocument();
 
-    await waitFor(() => expect(openDonation).toHaveBeenCalledTimes(1));
+    fireEvent.click(screen.getByRole("button", { name: "Buy me a coffee" }));
+    fireEvent.click(screen.getByRole("button", { name: "Buy the designer a coffee" }));
+
+    expect(openDonation.mock.calls).toEqual([["author"], ["designer"]]);
   });
 });

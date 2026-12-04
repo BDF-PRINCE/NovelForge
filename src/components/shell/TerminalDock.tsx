@@ -65,15 +65,15 @@ export function TerminalDock({
         collapsed ? "h-[36px]" : className ?? "h-[184px]",
       )}
     >
-      <div className="flex h-[36px] shrink-0 items-center justify-between gap-3 border-b border-parchment-100/7 bg-[#08090a] pl-4 pr-2">
+      <div className="flex h-[36px] shrink-0 items-center justify-between gap-3 border-b border-parchment-100/7 bg-ink-900 pl-4 pr-2">
         <div className="flex min-w-0 items-center gap-2.5">
           <TerminalSquare className="h-3.5 w-3.5 text-vermilion-400" strokeWidth={1.8} />
-          <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-parchment-300">
+          <span className="text-[11.5px] font-semibold uppercase tracking-[0.2em] text-parchment-300">
             Terminal
           </span>
           <span
             className={cn(
-              "flex items-center gap-1.5 border px-1.5 py-[1px] text-[9.5px] font-semibold uppercase tracking-[0.12em]",
+              "flex items-center gap-1.5 border rounded-lg px-1.5 py-[1px] text-[11px] font-semibold uppercase tracking-[0.12em]",
               active
                 ? "border-vermilion-500/30 bg-vermilion-500/8 text-vermilion-200"
                 : "border-parchment-100/9 text-parchment-600",
@@ -87,7 +87,7 @@ export function TerminalDock({
             />
             {active ? "streaming" : "idle"}
           </span>
-          <span className="hidden font-mono text-[10.5px] tabular-nums text-parchment-600 sm:block">
+          <span className="hidden font-mono text-[11.5px] tabular-nums text-parchment-600 sm:block">
             {visible.length.toString().padStart(4, "0")} lines
           </span>
         </div>
@@ -100,13 +100,13 @@ export function TerminalDock({
                 onSelectJob(event.target.value === "all" ? null : event.target.value)
               }
               aria-label="Filter terminal output by job"
-              className="h-6 max-w-[190px] appearance-none truncate border border-parchment-100/10 bg-transparent pl-2 pr-6 text-[11px] text-parchment-400 outline-none transition-colors hover:border-parchment-100/22 hover:text-parchment-100"
+              className="h-6 max-w-[190px] appearance-none truncate border rounded-lg border-parchment-100/10 bg-transparent pl-2 pr-6 text-[12px] text-parchment-400 outline-none transition-colors hover:border-parchment-100/22 hover:text-parchment-100"
             >
-              <option value="all" className="bg-[#121214]">
+              <option value="all" className="bg-ink-800">
                 All jobs · {tasks.length}
               </option>
               {tasks.map((task) => (
-                <option key={task.id} value={task.id} className="bg-[#121214]">
+                <option key={task.id} value={task.id} className="bg-ink-800">
                   {task.title}
                 </option>
               ))}
@@ -118,7 +118,7 @@ export function TerminalDock({
             type="button"
             onClick={onClearFinished}
             disabled={finished === 0}
-            className="flex h-6 items-center gap-1 border border-parchment-100/10 px-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-parchment-500 transition-colors hover:border-parchment-100/22 hover:text-parchment-100 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-parchment-100/10 disabled:hover:text-parchment-500"
+            className="flex h-6 items-center gap-1 border rounded-lg border-parchment-100/10 px-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-parchment-500 transition-colors hover:border-parchment-100/22 hover:text-parchment-100 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-parchment-100/10 disabled:hover:text-parchment-500"
             aria-label="Clear finished terminals"
             title="Remove finished jobs and their output"
           >
@@ -171,7 +171,7 @@ export function TerminalDock({
               </span>
               <span className="terminal-cursor" />
             </div>
-            <div className="flex items-center gap-1.5 text-[10.5px] text-parchment-700">
+            <div className="flex items-center gap-1.5 text-[11.5px] text-parchment-700">
               <Circle className="h-1.5 w-1.5 fill-current" />
               stdout · stderr · verification events
             </div>
@@ -203,7 +203,7 @@ export function TerminalDock({
       </div>
 
       {!collapsed && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#070708] to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-ink-950 to-transparent" />
       )}
     </section>
   );
@@ -214,7 +214,7 @@ function JobTag({ task }: { task?: DownloadTask }) {
     return <span className="w-[44px] shrink-0 text-parchment-700">system</span>;
   }
   return (
-    <span className="w-[44px] shrink-0 truncate text-[10px] uppercase tracking-[0.05em] text-parchment-600">
+    <span className="w-[44px] shrink-0 truncate text-[11px] uppercase tracking-[0.05em] text-parchment-600">
       {task.engine === "webnovel" ? "novel" : task.engine}
     </span>
   );

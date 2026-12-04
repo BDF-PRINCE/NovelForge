@@ -26,9 +26,9 @@ const STATUS_TONE: Record<string, string> = {
   paused: "text-parchment-300",
   queued: "text-parchment-400",
   completed: "text-jade-300",
-  failed: "text-vermilion-300",
+  failed: "text-danger-300",
   cancelled: "text-parchment-500",
-  interrupted: "text-amber-200",
+  interrupted: "text-gold-300",
 };
 
 export function DownloadsPage({ manager }: { manager: DownloadManager }) {
@@ -38,7 +38,6 @@ export function DownloadsPage({ manager }: { manager: DownloadManager }) {
   return (
     <div className="space-y-4">
       <PageHeader
-        eyebrow="Studio output"
         title="Downloads"
         description="Live transfers, the waiting queue, and the full engine log. Each process writes into the local download sandbox before verification."
         actions={
@@ -73,7 +72,7 @@ export function DownloadsPage({ manager }: { manager: DownloadManager }) {
             No transfers yet. Start a novel, manga, or book download.
           </div>
         ) : (
-          <div className="divide-y divide-[#242124]">
+          <div className="stagger divide-y divide-ink-700">
             {manager.tasks.map((task) => {
               const running = task.status === "running";
               const paused = task.status === "paused";
@@ -82,7 +81,7 @@ export function DownloadsPage({ manager }: { manager: DownloadManager }) {
                 <div key={task.id} className="flex items-center gap-4 px-5 py-3.5">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-2.5">
-                      <span className="truncate text-[16px] text-parchment-100">
+                      <span className="selectable truncate text-[16px] text-parchment-100">
                         {task.title}
                       </span>
                       <span className="shrink-0 text-[14px] capitalize text-parchment-500">
@@ -138,7 +137,7 @@ export function DownloadsPage({ manager }: { manager: DownloadManager }) {
                       <button
                         type="button"
                         onClick={() => void manager.resumeInterrupted(task)}
-                        className="icon-button h-8 w-8 text-amber-200"
+                        className="icon-button h-8 w-8 text-gold-300"
                         aria-label="Resume interrupted download"
                         title="Resume interrupted download"
                       >
@@ -176,7 +175,7 @@ export function DownloadsPage({ manager }: { manager: DownloadManager }) {
                     <button
                       type="button"
                       onClick={() => void manager.cancel(task.id)}
-                      className="icon-button h-8 w-8 hover:text-vermilion-300"
+                      className="icon-button h-8 w-8 hover:text-danger-300"
                       aria-label="Cancel"
                       title="Cancel"
                     >

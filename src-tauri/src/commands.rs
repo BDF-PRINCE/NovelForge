@@ -794,14 +794,29 @@ pub fn open_downloads(state: State<'_, AppState>) -> AppResult<()> {
     open_in_file_manager(&root)
 }
 
-/// The project's donation page. The URL lives in the backend instead of being
+/// Who a Ko-fi tip goes to. The URLs live in the backend instead of being
 /// passed in from the webview, so a compromised renderer cannot turn this into
 /// a generic protocol launcher.
-const DONATION_URL: &str = "https://ko-fi.com/zephyyyy";
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum DonationRecipient {
+    /// NovelForge's author.
+    #[default]
+    Author,
+    /// The designer of the Scholium-style interface.
+    Designer,
+}
+
+fn donation_url(recipient: DonationRecipient) -> &'static str {
+    match recipient {
+        DonationRecipient::Author => "https://ko-fi.com/zephyyyy",
+        DonationRecipient::Designer => "https://ko-fi.com/BDF-PRINCE",
+    }
+}
 
 #[tauri::command]
-pub fn open_donation() -> AppResult<()> {
-    let url = url::Url::parse(DONATION_URL)
+pub fn open_donation(recipient: Option<DonationRecipient>) -> AppResult<()> {
+    let url = url::Url::parse(donation_url(recipient.unwrap_or_default()))
         .map_err(|error| AppError::msg(format!("Bad URL: {error}")))?;
     if url.scheme() != "https" || url.host_str().is_none() {
         return Err(AppError::msg("The donation URL must be https"));
@@ -1067,6 +1082,22 @@ mod tests {
     use std::io::Write;
     use zip::write::SimpleFileOptions;
     use zip::{CompressionMethod, ZipWriter};
+
+    #[test]
+    fn donation_urls_are_fixed_https_ko_fi_pages() {
+        for (recipient, user) in [
+            (DonationRecipient::Author, "zephyyyy"),
+            (DonationRecipient::Designer, "BDF-PRINCE"),
+        ] {
+            let url = url::Url::parse(donation_url(recipient)).expect("valid URL");
+            assert_eq!(url.scheme(), "https");
+            assert_eq!(url.host_str(), Some("ko-fi.com"));
+            assert_eq!(url.path(), format!("/{user}"));
+        }
+        let parsed: DonationRecipient = serde_json::from_str("\"designer\"").expect("parse");
+        assert_eq!(parsed, DonationRecipient::Designer);
+        assert!(serde_json::from_str::<DonationRecipient>("\"https://evil\"").is_err());
+    }
 
     fn epub(path: &Path, chapters: usize) {
         let file = std::fs::File::create(path).expect("create epub");

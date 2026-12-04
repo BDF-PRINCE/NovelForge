@@ -32,6 +32,7 @@ function manager(novels: LibraryNovel[]): DownloadManager {
       archives: [],
     },
     loading: false,
+    activeTasks: [],
     reveal: vi.fn(async () => {}),
     showNotice: vi.fn(),
   } as unknown as DownloadManager;

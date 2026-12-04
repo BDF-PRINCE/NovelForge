@@ -14,7 +14,6 @@ export function WebnovelPage({
   return (
     <div className="space-y-4">
       <PageHeader
-        eyebrow="Collection 01 / Webnovels"
         title="Webnovels"
         description="Search every enabled source, a chosen site, or paste a direct novel URL. Choose any chapter, a range, or an exact list — there is no chapter cap."
         actions={
@@ -33,7 +32,7 @@ export function WebnovelPage({
         searchNonce={searchNonce}
       />
 
-      <p className="px-1 text-[10.5px] leading-relaxed text-parchment-600">
+      <p className="px-1 text-[11.5px] leading-relaxed text-parchment-600">
         Chapter specifications are normalised before crawling: duplicates are
         removed, ranges are compressed, and chapters are written in ascending
         order. The crawler has no 100-chapter ceiling.

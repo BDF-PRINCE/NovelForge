@@ -1,13 +1,12 @@
 import { cn } from "@/lib/utils";
 
+/** Scholium's page header: title and subtitle on the left, actions right. */
 export function PageHeader({
-  eyebrow,
   title,
   description,
   actions,
   className,
 }: {
-  eyebrow: string;
   title: string;
   description: string;
   actions?: React.ReactNode;
@@ -16,19 +15,13 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-parchment-100/8 pb-4",
+        "page-header flex flex-wrap items-end justify-between gap-x-6 gap-y-3 pb-1",
         className,
       )}
     >
       <div className="min-w-0">
-        <div className="flex items-center gap-2 text-[9.5px] font-semibold uppercase tracking-[0.26em] text-vermilion-300/85">
-          <span className="h-[11px] w-[2px] bg-vermilion-500" />
-          {eyebrow}
-        </div>
-        <h1 className="mt-2 font-display text-[38px] font-medium leading-[0.95] tracking-[0.002em] text-parchment-50">
-          {title}
-        </h1>
-        <p className="mt-2 max-w-[580px] text-[13px] leading-relaxed text-parchment-400">
+        <h1 className="text-[20px] font-semibold leading-tight text-parchment-50">{title}</h1>
+        <p className="mt-1 max-w-[620px] text-[13px] leading-relaxed text-parchment-400">
           {description}
         </p>
       </div>

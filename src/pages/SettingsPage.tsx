@@ -4,6 +4,7 @@ import {
   FolderOpen,
   Gauge,
   KeyRound,
+  Palette,
   Plus,
   RefreshCw,
   Save,
@@ -20,6 +21,7 @@ import { api, isTauriRuntime } from "@/lib/tauri";
 import { bytesToGigabytes, gigabytesToBytes } from "@/lib/storage";
 import { cn, formatBytes } from "@/lib/utils";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { AccentPicker, ScaleSelect, ThemeGrid } from "@/components/ui/ThemePicker";
 
 const EMPTY: Settings = {
   downloadDir: "",
@@ -180,7 +182,6 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
   return (
     <div className="space-y-4">
       <PageHeader
-        eyebrow="Configuration"
         title="Settings"
         description="Point NovelForge at the toolchain and choose the defaults every new transfer starts from."
         actions={
@@ -215,6 +216,27 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
         <div className="space-y-3.5 xl:col-span-7">
           <section className="panel p-4">
             <PanelTitle
+              icon={<Palette className="h-3.5 w-3.5" strokeWidth={1.8} />}
+              title="Appearance"
+              detail="Applies instantly and is remembered on this device."
+            />
+            <div className="mt-3">
+              <ThemeGrid />
+            </div>
+            <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[1fr_auto]">
+              <div>
+                <div className="section-label mb-2">Accent colour</div>
+                <AccentPicker />
+              </div>
+              <div>
+                <div className="section-label mb-2">UI scale</div>
+                <ScaleSelect />
+              </div>
+            </div>
+          </section>
+
+          <section className="panel p-4">
+            <PanelTitle
               icon={<FolderOpen className="h-3.5 w-3.5" strokeWidth={1.8} />}
               title="Storage"
               detail="All outputs are written under this root."
@@ -229,8 +251,8 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
                   className="field h-9 w-full px-3 font-mono text-[13px] text-parchment-200 outline-none"
                 />
               </Field>
-              <div className="flex items-center justify-between border border-parchment-100/8 bg-black/20 px-3 py-2.5">
-                <div className="text-[11.5px] leading-relaxed text-parchment-500">
+              <div className="flex items-center justify-between border rounded-lg border-parchment-100/8 bg-ink-950/70 px-3 py-2.5">
+                <div className="text-[12.5px] leading-relaxed text-parchment-500">
                   Reveal, verify and library scans are refused outside this sandbox.
                 </div>
                 <button
@@ -256,7 +278,7 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
                   </div>
                 </Field>
               </div>
-              <p className="text-[11px] leading-relaxed text-parchment-600">
+              <p className="text-[12px] leading-relaxed text-parchment-600">
                 A new download is refused once the library reaches this size.
                 Updates and retries are never blocked, and nothing is deleted to
                 enforce the quota.
@@ -271,13 +293,13 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
                   )
                 }
                 aria-pressed={form.cleanupWorkAfterImport}
-                className="flex w-full items-center justify-between border border-parchment-100/9 bg-parchment-100/[0.018] px-3 py-2.5 text-left transition-colors hover:border-parchment-100/18"
+                className="flex w-full items-center justify-between border rounded-lg border-parchment-100/9 bg-parchment-100/[0.018] px-3 py-2.5 text-left transition-colors hover:border-parchment-100/18"
               >
                 <div>
                   <div className="text-[12.5px] font-medium text-parchment-200">
                     Remove engine work files after import
                   </div>
-                  <div className="mt-0.5 text-[11px] text-parchment-600">
+                  <div className="mt-0.5 text-[12px] text-parchment-600">
                     Deletes the per-job crawler tree once the EPUB is verified.
                     Disable only while debugging a source adapter.
                   </div>
@@ -345,13 +367,13 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
               type="button"
               onClick={() => update("mangaThrottle", !form.mangaThrottle)}
               aria-pressed={form.mangaThrottle}
-              className="mt-3 flex w-full items-center justify-between border border-parchment-100/9 bg-parchment-100/[0.018] px-3 py-2.5 text-left transition-colors hover:border-parchment-100/18"
+              className="mt-3 flex w-full items-center justify-between border rounded-lg border-parchment-100/9 bg-parchment-100/[0.018] px-3 py-2.5 text-left transition-colors hover:border-parchment-100/18"
             >
               <div>
                 <div className="text-[12.5px] font-medium text-parchment-200">
                   Throttle manga requests
                 </div>
-                <div className="mt-0.5 text-[11px] text-parchment-600">
+                <div className="mt-0.5 text-[12px] text-parchment-600">
                   Pauses between HTTP requests; gallery-dl has no job pool.
                 </div>
               </div>
@@ -366,7 +388,7 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
               detail="Optional. A free personal token adds series positions, authors and ISBNs to catalogue search."
             />
 
-            <div className="mt-3 border border-parchment-100/9 bg-parchment-100/[0.015] px-3 py-2.5">
+            <div className="mt-3 border rounded-lg border-parchment-100/9 bg-parchment-100/[0.015] px-3 py-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span
@@ -379,11 +401,11 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
                     {hardcover?.configured ? "Token configured" : "No token configured"}
                   </span>
                 </div>
-                <span className="text-[10px] uppercase tracking-[0.1em] text-parchment-600">
+                <span className="text-[11px] uppercase tracking-[0.1em] text-parchment-600">
                   {hardcover?.configured ? "Hardcover + Open Library" : "Open Library only"}
                 </span>
               </div>
-              <p className="mt-1.5 text-[10.5px] leading-relaxed text-parchment-600">
+              <p className="mt-1.5 text-[11.5px] leading-relaxed text-parchment-600">
                 Stored locally at{" "}
                 <code className="text-parchment-400">
                   {hardcover?.path ?? "the app config folder"}
@@ -433,7 +455,7 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
                 </button>
               )}
             </div>
-            <p className="mt-2 text-[10px] leading-relaxed text-parchment-600">
+            <p className="mt-2 text-[11px] leading-relaxed text-parchment-600">
               Create a free personal token in Hardcover → Settings → API. The
               free tier allows 5,000 requests per day (60/minute); NovelForge
               caches catalogue results for one hour.
@@ -448,7 +470,7 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
             />
             <div className="mt-3 space-y-2">
               {form.sourceLimits.length === 0 && (
-                <div className="border border-dashed border-parchment-100/10 px-3 py-3 text-[11.5px] leading-relaxed text-parchment-500">
+                <div className="border rounded-lg border-dashed border-parchment-100/10 px-3 py-3 text-[12.5px] leading-relaxed text-parchment-500">
                   No overrides. Each source uses its built-in safe profile and
                   ramps only after a clean streak.
                 </div>
@@ -456,10 +478,10 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
               {form.sourceLimits.map((limit, index) => (
                 <div
                   key={index}
-                  className="grid grid-cols-[minmax(0,1fr)_58px_70px_58px_26px] items-end gap-1.5 border border-parchment-100/[0.055] bg-parchment-100/[0.015] p-2"
+                  className="grid grid-cols-[minmax(0,1fr)_58px_70px_58px_26px] items-end gap-1.5 border rounded-lg border-parchment-100/[0.055] bg-parchment-100/[0.015] p-2"
                 >
                   <label className="min-w-0">
-                    <span className="mb-1 block font-mono text-[9.5px] uppercase tracking-[0.12em] text-parchment-600">
+                    <span className="mb-1 block font-mono text-[11px] uppercase tracking-[0.12em] text-parchment-600">
                       host
                     </span>
                     <input
@@ -473,7 +495,7 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
                     />
                   </label>
                   <label>
-                    <span className="mb-1 block font-mono text-[9.5px] uppercase tracking-[0.12em] text-parchment-600">
+                    <span className="mb-1 block font-mono text-[11px] uppercase tracking-[0.12em] text-parchment-600">
                       conc
                     </span>
                     <select
@@ -493,7 +515,7 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
                     </select>
                   </label>
                   <label>
-                    <span className="mb-1 block font-mono text-[9.5px] uppercase tracking-[0.12em] text-parchment-600">
+                    <span className="mb-1 block font-mono text-[11px] uppercase tracking-[0.12em] text-parchment-600">
                       gap ms
                     </span>
                     <input
@@ -511,7 +533,7 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
                     />
                   </label>
                   <label>
-                    <span className="mb-1 block font-mono text-[9.5px] uppercase tracking-[0.12em] text-parchment-600">
+                    <span className="mb-1 block font-mono text-[11px] uppercase tracking-[0.12em] text-parchment-600">
                       req/s
                     </span>
                     <input
@@ -620,7 +642,7 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
           </div>
 
           {manager.tools?.binDir && (
-            <p className="mt-2 break-all text-[10.5px] leading-relaxed text-parchment-700">
+            <p className="mt-2 break-all text-[11.5px] leading-relaxed text-parchment-700">
               Auto-discovery checks PATH, then{" "}
               <span className="font-mono text-parchment-500">
                 {manager.tools.binDir}
@@ -629,11 +651,11 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
             </p>
           )}
 
-          <div className="mt-auto flex items-start gap-2.5 border border-parchment-100/8 bg-black/20 px-3 py-2.5 pt-2.5">
+          <div className="mt-auto flex items-start gap-2.5 border rounded-lg border-parchment-100/8 bg-ink-950/70 px-3 py-2.5 pt-2.5">
             <Settings2 className="mt-[1px] h-3.5 w-3.5 shrink-0 text-parchment-600" strokeWidth={1.8} />
-            <p className="text-[11.5px] leading-relaxed text-parchment-500">
+            <p className="text-[12.5px] leading-relaxed text-parchment-500">
               Changes are written to{" "}
-              <span className="font-mono text-[11px] text-parchment-400">
+              <span className="font-mono text-[12px] text-parchment-400">
                 ~/.config/com.novelforge.app/settings.json
               </span>{" "}
               and validated before they are accepted.
@@ -641,12 +663,12 @@ export function SettingsPage({ manager }: { manager: DownloadManager }) {
           </div>
 
           {dirty ? (
-            <div className="mt-3 flex items-center gap-2 border border-gold-400/20 bg-gold-400/[0.055] px-2.5 py-1.5 text-[11px] text-gold-300">
+            <div className="mt-3 flex items-center gap-2 border rounded-lg border-gold-400/20 bg-gold-400/[0.055] px-2.5 py-1.5 text-[12px] text-gold-300">
               <span className="h-1 w-1 bg-gold-300" />
               Unsaved changes
             </div>
           ) : manager.settings ? (
-            <div className="mt-3 flex items-center gap-2 border border-jade-400/15 bg-jade-400/[0.045] px-2.5 py-1.5 text-[11px] text-jade-300">
+            <div className="mt-3 flex items-center gap-2 border rounded-lg border-jade-400/15 bg-jade-400/[0.045] px-2.5 py-1.5 text-[12px] text-jade-300">
               <Check className="h-3 w-3" strokeWidth={2.2} />
               Configuration synced
             </div>
@@ -671,7 +693,7 @@ function PanelTitle({
       <span className="mt-[1px] text-vermilion-300/80">{icon}</span>
       <div>
         <div className="text-[13.5px] font-semibold text-parchment-200">{title}</div>
-        <div className="mt-0.5 text-[11.5px] text-parchment-600">{detail}</div>
+        <div className="mt-0.5 text-[12.5px] text-parchment-600">{detail}</div>
       </div>
     </div>
   );
@@ -689,10 +711,10 @@ function Field({
   return (
     <label className="block">
       <div className="mb-1.5 flex items-center justify-between">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-parchment-500">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-parchment-500">
           {label}
         </span>
-        {hint && <span className="text-[10.5px] text-parchment-700">{hint}</span>}
+        {hint && <span className="text-[11.5px] text-parchment-700">{hint}</span>}
       </div>
       {children}
     </label>
@@ -736,7 +758,7 @@ function QuotaField({
         aria-label="Library quota in gigabytes"
         className="min-w-0 flex-1 font-mono text-[13px] text-parchment-200 outline-none"
       />
-      <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] text-parchment-600">
+      <span className="shrink-0 font-mono text-[12px] uppercase tracking-[0.1em] text-parchment-600">
         GB
       </span>
     </div>
@@ -775,10 +797,10 @@ function ToolPathField({
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between gap-2">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-parchment-500">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-parchment-500">
           {label}
         </span>
-        <span className="flex items-center gap-1.5 text-[10.5px] text-parchment-600">
+        <span className="flex items-center gap-1.5 text-[11.5px] text-parchment-600">
           <span
             className={cn(
               "h-1.5 w-1.5",
@@ -817,7 +839,7 @@ function ToolPathField({
       </div>
       <div
         className={cn(
-          "mt-1 truncate text-[10.5px]",
+          "mt-1 truncate text-[11.5px]",
           tool?.found ? "text-parchment-700" : "text-vermilion-300/80",
         )}
         title={tool?.path ?? undefined}
@@ -844,7 +866,7 @@ function SelectControl({
       className="select-control w-full px-2.5"
     >
       {options.map((option) => (
-        <option key={option.value} value={option.value} className="bg-[#17171a]">
+        <option key={option.value} value={option.value} className="bg-ink-750">
           {option.label}
         </option>
       ))}

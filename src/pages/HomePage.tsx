@@ -143,9 +143,7 @@ export function HomePage({
 
   return (
     <div className="pb-8">
-      <div className="-mx-4 -mt-4 sm:-mx-6 xl:-mx-8 xl:-mt-6">
-        <HeroBanner />
-      </div>
+      <HeroBanner novels={shelf.length} active={manager.activeTasks.length} />
 
       <div className="pt-4">
         <form
@@ -153,10 +151,10 @@ export function HomePage({
             event.preventDefault();
             search(query);
           }}
-          className="flex h-[46px] rounded-[5px] border border-[#393639] bg-[#111113] transition-colors focus-within:border-[#6f3a3e]"
+          className="flex h-[46px] rounded-[5px] border border-ink-600 bg-ink-850 transition-colors focus-within:border-vermilion-700"
         >
           <div className="flex min-w-0 flex-1 items-center gap-3 pl-4 pr-3">
-            <Search className="h-[18px] w-[18px] shrink-0 text-[#aaa6a8]" strokeWidth={1.7} />
+            <Search className="h-[18px] w-[18px] shrink-0 text-parchment-300" strokeWidth={1.7} />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -164,13 +162,13 @@ export function HomePage({
               aria-label="Search for novels or paste a novel URL"
               spellCheck={false}
               autoComplete="off"
-              className="h-full w-full min-w-0 bg-transparent text-[16px] text-[#e8e3e4] outline-none placeholder:text-[#969295]"
+              className="h-full w-full min-w-0 bg-transparent text-[16px] text-parchment-100 outline-none placeholder:text-parchment-400"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="shrink-0 text-[15px] text-[#777276] transition-colors hover:text-[#d8d6d7]"
+                className="shrink-0 text-[15px] text-parchment-500 transition-colors hover:text-parchment-200"
               >
                 Clear
               </button>
@@ -178,7 +176,7 @@ export function HomePage({
           </div>
           <button
             type="submit"
-            className="-m-px flex h-[46px] w-[131px] shrink-0 items-center justify-center gap-2 rounded-r-[5px] border border-[#8e3a40] bg-[#321b1e] text-[16px] text-[#d8d6d7] transition-colors hover:border-[#a94349] hover:bg-[#3a1e21] hover:text-[#f0e9e9]"
+            className="-m-px flex h-[46px] w-[131px] shrink-0 items-center justify-center gap-2 rounded-r-[5px] border border-vermilion-600 bg-vermilion-800 text-[16px] text-parchment-200 transition-colors hover:border-vermilion-500 hover:bg-vermilion-800 hover:text-parchment-50"
           >
             Search
             <CornerDownLeft className="h-[15px] w-[15px]" strokeWidth={1.6} />
@@ -215,22 +213,22 @@ export function HomePage({
             type="button"
             onClick={() => setAdvanced((current) => !current)}
             aria-expanded={advanced}
-            className="flex h-[41px] flex-[1_1_300px] items-center gap-3 rounded-[5px] border border-[#302d30] bg-[#101012] px-[15px] text-left text-[16px] text-[#d8d6d7] transition-colors hover:border-[#454145]"
+            className="flex h-[41px] flex-[1_1_300px] items-center gap-3 rounded-[5px] border border-ink-600 bg-ink-850 px-[15px] text-left text-[16px] text-parchment-200 transition-colors hover:border-parchment-700"
           >
             <span
               className={`flex h-[17px] w-[31px] shrink-0 items-center rounded-full px-[2px] transition-colors ${
-                advanced ? "bg-[#8e353b]" : "bg-[#363438]"
+                advanced ? "bg-vermilion-600" : "bg-ink-600"
               }`}
             >
               <span
-                className={`h-[13px] w-[13px] rounded-full bg-[#c8c5c6] transition-transform ${
+                className={`h-[13px] w-[13px] rounded-full bg-parchment-200 transition-transform ${
                   advanced ? "translate-x-[14px]" : "translate-x-0"
                 }`}
               />
             </span>
             <span className="truncate">Advanced Filters</span>
             <ChevronDown
-              className={`ml-auto h-[15px] w-[15px] shrink-0 text-[#969295] transition-transform ${
+              className={`ml-auto h-[15px] w-[15px] shrink-0 text-parchment-400 transition-transform ${
                 advanced ? "rotate-180" : ""
               }`}
               strokeWidth={1.6}
@@ -239,15 +237,15 @@ export function HomePage({
         </div>
 
         {advanced && (
-          <div className="mt-[15px] flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[5px] border border-[#302d30] bg-[#0d0d0f] px-4 py-3">
-            <div className="flex min-w-0 flex-1 items-center gap-2.5 text-[15px] text-[#969295]">
-              <SlidersHorizontal className="h-4 w-4 shrink-0 text-[#c28b65]" strokeWidth={1.6} />
-              Chapter ranges, source resolution, and crawler jobs are configured in the webnovel studio.
+          <div className="mt-[15px] flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[5px] border border-ink-600 bg-ink-850 px-4 py-3">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5 text-[15px] text-parchment-400">
+              <SlidersHorizontal className="h-4 w-4 shrink-0 text-gold-400" strokeWidth={1.6} />
+              Chapter ranges, source resolution, and crawler jobs are set on the Webnovels page.
             </div>
             <button
               type="button"
               onClick={() => onNavigate("webnovels")}
-              className="flex h-[32px] shrink-0 items-center gap-2 rounded-[4px] border border-[#3a373a] px-3.5 text-[15px] text-[#d8d6d7] transition-colors hover:border-[#8d3b40] hover:text-[#eee9e8]"
+              className="flex h-[32px] shrink-0 items-center gap-2 rounded-[4px] border border-ink-600 px-3.5 text-[15px] text-parchment-200 transition-colors hover:border-vermilion-600 hover:text-parchment-50"
             >
               Open crawler
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -255,38 +253,38 @@ export function HomePage({
           </div>
         )}
 
-        <section className="mt-4">
+        <section className="stagger mt-4">
           {manager.loading ? (
-            <div className="flex items-center gap-3 border-y border-[#2b282b] px-2 py-14 text-[#969295]">
+            <div className="flex items-center gap-3 border-y border-ink-700 px-2 py-14 text-parchment-400">
               <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.7} />
               <span className="text-[15px]">Reading the local library…</span>
             </div>
           ) : nothingArchived ? (
-            <div className="flex flex-col items-center justify-center border-y border-[#2b282b] px-6 py-14 text-center">
-              <Sparkles className="h-5 w-5 text-[#5d595c]" strokeWidth={1.5} />
-              <div className="mt-3 font-display text-[23px] text-[#d8d6d7]">
+            <div className="flex flex-col items-center justify-center border-y border-ink-700 px-6 py-14 text-center">
+              <Sparkles className="h-5 w-5 text-parchment-600" strokeWidth={1.5} />
+              <div className="mt-3 font-display text-[23px] text-parchment-200">
                 No downloads yet
               </div>
-              <p className="mt-1.5 max-w-[440px] text-[15px] leading-relaxed text-[#969295]">
+              <p className="mt-1.5 max-w-[440px] text-[15px] leading-relaxed text-parchment-400">
                 Search a title above, choose a source and chapter range, and the
                 finished book will appear on this shelf with its real cover and metadata.
               </p>
               <button
                 type="button"
                 onClick={() => onNavigate("webnovels")}
-                className="mt-4 flex h-[35px] items-center gap-2 rounded-[4px] border border-[#3a373a] bg-[#0d0d0f] px-4 text-[15px] text-[#d8d6d7] transition-colors hover:border-[#8d3b40] hover:text-[#eee9e8]"
+                className="mt-4 flex h-[35px] items-center gap-2 rounded-[4px] border border-ink-600 bg-ink-850 px-4 text-[15px] text-parchment-200 transition-colors hover:border-vermilion-600 hover:text-parchment-50"
               >
                 Go to Webnovels
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
               </button>
             </div>
           ) : items.length === 0 ? (
-            <div className="flex flex-col items-center justify-center border-y border-[#2b282b] px-6 py-14 text-center">
-              <Sparkles className="h-5 w-5 text-[#5d595c]" strokeWidth={1.5} />
-              <div className="mt-3 font-display text-[23px] text-[#d8d6d7]">
+            <div className="flex flex-col items-center justify-center border-y border-ink-700 px-6 py-14 text-center">
+              <Sparkles className="h-5 w-5 text-parchment-600" strokeWidth={1.5} />
+              <div className="mt-3 font-display text-[23px] text-parchment-200">
                 Nothing on this shelf
               </div>
-              <p className="mt-1.5 max-w-[420px] text-[15px] leading-relaxed text-[#969295]">
+              <p className="mt-1.5 max-w-[420px] text-[15px] leading-relaxed text-parchment-400">
                 Adjust the filters, or search a title and let the resolver find its source page.
               </p>
               <button
@@ -295,7 +293,7 @@ export function HomePage({
                   setSite("all");
                   setGenre("All Genres");
                 }}
-                className="mt-4 flex h-[35px] items-center gap-2 rounded-[4px] border border-[#3a373a] bg-[#0d0d0f] px-4 text-[15px] text-[#d8d6d7] transition-colors hover:border-[#8d3b40] hover:text-[#eee9e8]"
+                className="mt-4 flex h-[35px] items-center gap-2 rounded-[4px] border border-ink-600 bg-ink-850 px-4 text-[15px] text-parchment-200 transition-colors hover:border-vermilion-600 hover:text-parchment-50"
               >
                 Reset filters
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -333,24 +331,24 @@ function FilterSelect({
     options.find(([optionValue]) => optionValue === value)?.[1] ?? value;
   return (
     <div
-      className={`relative flex h-[41px] min-w-0 items-center rounded-[5px] border border-[#302d30] bg-[#101012] ${className ?? ""}`}
+      className={`relative flex h-[41px] min-w-0 items-center rounded-[5px] border border-ink-600 bg-ink-850 ${className ?? ""}`}
     >
-      <span className="pointer-events-none absolute left-[14px] text-[#969295]">{icon}</span>
+      <span className="pointer-events-none absolute left-[14px] text-parchment-400">{icon}</span>
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
         title={selectedLabel}
         aria-label={selectedLabel}
-        className="h-full w-full appearance-none truncate bg-transparent pl-[41px] pr-8 text-[16px] text-[#d8d6d7] outline-none"
+        className="h-full w-full appearance-none truncate bg-transparent pl-[41px] pr-8 text-[16px] text-parchment-200 outline-none"
       >
         {options.map(([optionValue, label]) => (
-          <option key={optionValue} value={optionValue} className="bg-[#101012]">
+          <option key={optionValue} value={optionValue} className="bg-ink-850">
             {label}
           </option>
         ))}
       </select>
       <ChevronDown
-        className="pointer-events-none absolute right-[13px] h-[15px] w-[15px] text-[#969295]"
+        className="pointer-events-none absolute right-[13px] h-[15px] w-[15px] text-parchment-400"
         strokeWidth={1.6}
       />
     </div>

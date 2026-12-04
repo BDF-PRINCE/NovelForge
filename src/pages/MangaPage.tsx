@@ -146,7 +146,6 @@ export function MangaPage({
   return (
     <div className="space-y-4">
       <PageHeader
-        eyebrow="Collection 02 / Manga"
         title="Manga / Manhwa / Manhua"
         description="gallery-dl accepts direct page links. Pick a manga extractor from its live catalogue, paste the title page URL, and choose exactly which chapters to pack."
         actions={
@@ -167,7 +166,7 @@ export function MangaPage({
             <button
               type="button"
               onClick={onOpenSettings}
-              className="text-[10px] font-semibold uppercase tracking-[0.12em] text-parchment-500 transition-colors hover:text-vermilion-200"
+              className="text-[11px] font-semibold uppercase tracking-[0.12em] text-parchment-500 transition-colors hover:text-vermilion-200"
             >
               Container · {format.toUpperCase()}
             </button>
@@ -184,7 +183,7 @@ export function MangaPage({
               <div
                 className={cn(
                   "field h-[50px] min-w-0 flex-1",
-                  validation.state === "invalid" && "border-vermilion-500/55",
+                  validation.state === "invalid" && "border-danger-500/55",
                 )}
               >
                 <Link2
@@ -211,7 +210,7 @@ export function MangaPage({
                   <button
                     type="button"
                     onClick={() => setUrl("")}
-                    className="shrink-0 text-[10px] uppercase tracking-[0.1em] text-parchment-600 transition-colors hover:text-parchment-300"
+                    className="shrink-0 text-[11px] uppercase tracking-[0.1em] text-parchment-600 transition-colors hover:text-parchment-300"
                   >
                     Clear
                   </button>
@@ -278,7 +277,7 @@ export function MangaPage({
                 />
               </button>
             </div>
-            <p className="mt-1.5 text-[10.5px] leading-relaxed text-parchment-600">
+            <p className="mt-1.5 text-[11.5px] leading-relaxed text-parchment-600">
               Links must come from a supported source. Copy a base URL, then
               open the series page you want.
             </p>
@@ -304,11 +303,11 @@ export function MangaPage({
                   value={language}
                   onChange={(event) => setLanguage(event.target.value)}
                   aria-label="Filter sources by language"
-                  className="select-control h-7 w-full appearance-none pl-7 pr-6 text-[11px]"
+                  className="select-control h-7 w-full appearance-none pl-7 pr-6 text-[12px]"
                 >
-                  <option value="all" className="bg-[#121214]">All languages</option>
+                  <option value="all" className="bg-ink-800">All languages</option>
                   {languages.map((value) => (
-                    <option key={value} value={value} className="bg-[#121214]">
+                    <option key={value} value={value} className="bg-ink-800">
                       {value}
                     </option>
                   ))}
@@ -320,7 +319,7 @@ export function MangaPage({
                 onClick={() => setShowAdult((current) => !current)}
                 aria-pressed={showAdult}
                 className={cn(
-                  "flex h-7 shrink-0 items-center gap-1.5 border px-2 text-[9.5px] font-semibold uppercase tracking-[0.08em] transition-colors",
+                  "flex h-7 shrink-0 items-center gap-1.5 border rounded-lg px-2 text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors",
                   showAdult
                     ? "border-vermilion-500/40 bg-vermilion-500/10 text-vermilion-200"
                     : "border-parchment-100/10 text-parchment-500 hover:text-parchment-200",
@@ -339,7 +338,7 @@ export function MangaPage({
                 {[0, 1, 2, 3, 4, 5].map((row) => (
                   <div
                     key={row}
-                    className="h-[46px] animate-pulse-soft border border-parchment-100/[0.04] bg-parchment-100/[0.018]"
+                    className="h-[46px] animate-pulse-soft border rounded-lg border-parchment-100/[0.04] bg-parchment-100/[0.018]"
                   />
                 ))}
               </div>
@@ -348,7 +347,7 @@ export function MangaPage({
                 <div className="text-[12.5px] font-medium text-parchment-300">
                   No sources in this view
                 </div>
-                <p className="mt-1 text-[11px] leading-relaxed text-parchment-600">
+                <p className="mt-1 text-[12px] leading-relaxed text-parchment-600">
                   {sources.length === 0
                     ? "The gallery-dl extractor list could not be read. Use Guardrails to check the gallery-dl binary."
                     : "Clear the filter or enable 18+ tagged sources."}
@@ -364,7 +363,7 @@ export function MangaPage({
                     className={cn(
                       "h-1 w-1 shrink-0",
                       source.tags.some((tag) => /broken/i.test(tag))
-                        ? "bg-vermilion-500"
+                        ? "bg-danger-500"
                         : "bg-jade-500/70",
                     )}
                   />
@@ -377,7 +376,7 @@ export function MangaPage({
                         <span
                           key={tag}
                           className={cn(
-                            "shrink-0 border px-1 py-[1px] text-[9px] uppercase tracking-[0.06em]",
+                            "shrink-0 border rounded-lg px-1 py-[1px] text-[10.5px] uppercase tracking-[0.06em]",
                             /broken/i.test(tag)
                               ? "border-vermilion-500/25 text-vermilion-300"
                               : "border-parchment-100/10 text-parchment-600",
@@ -387,7 +386,7 @@ export function MangaPage({
                         </span>
                       ))}
                     </div>
-                    <div className="mt-0.5 flex items-center gap-1.5 text-[9.5px] uppercase tracking-[0.08em] text-parchment-600">
+                    <div className="mt-0.5 flex items-center gap-1.5 text-[11px] uppercase tracking-[0.08em] text-parchment-600">
                       <span>{source.language}</span>
                       <span className="text-parchment-700">·</span>
                       <span className="truncate font-mono normal-case tracking-normal">
@@ -414,7 +413,7 @@ export function MangaPage({
           </div>
 
           <div className="border-t border-parchment-100/7 px-4 py-2">
-            <div className="flex items-center justify-between text-[9.5px] uppercase tracking-[0.1em] text-parchment-600">
+            <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-parchment-600">
               <span>{filteredSources.length} shown</span>
               <span className="flex items-center gap-1">
                 <ExternalLink className="h-2.5 w-2.5" strokeWidth={1.8} />
@@ -431,7 +430,7 @@ export function MangaPage({
 function UrlFeedback({ validation }: { validation: UrlStatus }) {
   if (validation.state === "empty") {
     return (
-      <p className="mt-2 text-[10.5px] leading-relaxed text-parchment-600">
+      <p className="mt-2 text-[11.5px] leading-relaxed text-parchment-600">
         gallery-dl downloads a series page, not a search page. Pick the source
         below and paste the title URL.
       </p>
@@ -440,7 +439,7 @@ function UrlFeedback({ validation }: { validation: UrlStatus }) {
 
   if (validation.state === "invalid") {
     return (
-      <p className="mt-2 flex items-center gap-1.5 text-[10.5px] text-vermilion-300">
+      <p className="mt-2 flex items-center gap-1.5 text-[11.5px] text-vermilion-300">
         <ShieldAlert className="h-3 w-3" strokeWidth={1.9} />
         {validation.message}
       </p>
@@ -448,7 +447,7 @@ function UrlFeedback({ validation }: { validation: UrlStatus }) {
   }
 
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-2 text-[10.5px]">
+    <div className="mt-2 flex flex-wrap items-center gap-2 text-[11.5px]">
       {validation.matched ? (
         <>
           <span className="flex items-center gap-1.5 text-jade-300">
@@ -456,7 +455,7 @@ function UrlFeedback({ validation }: { validation: UrlStatus }) {
             Recognised source — {validation.matched.name}
           </span>
           <span className="chip">{validation.matched.language}</span>
-          <span className="font-mono text-[10px] text-parchment-600">{validation.host}</span>
+          <span className="font-mono text-[11px] text-parchment-600">{validation.host}</span>
         </>
       ) : (
         <>
@@ -476,10 +475,10 @@ function UrlFeedback({ validation }: { validation: UrlStatus }) {
 function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-parchment-600">
+      <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-parchment-600">
         {label}
       </div>
-      <div className="mt-1 text-[11.5px] leading-relaxed text-parchment-300">{value}</div>
+      <div className="mt-1 text-[12.5px] leading-relaxed text-parchment-300">{value}</div>
     </div>
   );
 }
